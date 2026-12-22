@@ -41,4 +41,4 @@ Medido en el servidor de Claude, sin placa de video, en un cuadro del plano medi
 
 ## Caso Diego Fernández Lima (en curso)
 
-Carpeta `casos/coghlan`: guion verificado, narración, 16 tomas, sonido y textos. Para renderizarlo: `renderizar_short.py -- --caso coghlan`. Leer `datos_y_fuentes.md` antes de publicar: la causa sigue abierta.
+Carpeta `casos/coghlan`: guion verificado, narración, 16 tomas, sonido y textos. Para renderizarlo: `renderizar_short.py -- --caso coghlan`. Leer `datos_y_fuentes.md` antes de publicar: la causa sigue abierta. Video final montado el 22/12/2026 (`salida/videos/coghlan_final.mp4` en los archivos del proyecto), a la espera de la revisión de Ben.
