@@ -18,6 +18,7 @@ from estudio3d.tomas import Toma  # noqa: E402
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--escenarios", nargs="+", choices=ESCENARIOS, default=list(ESCENARIOS))
+    p.add_argument("--camaras", nargs="+", choices=("general", "detalle"), default=["general", "detalle"])
     p.add_argument("--rehacer", action="store_true")
     op = p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     destino = PROYECTO / "biblioteca/fondos"
@@ -26,10 +27,11 @@ def main():
         t = Toma(0, 1)
         t.escenario(nombre)
         r = t.escena.render
-        r.image_settings.file_format, r.image_settings.quality, t.escena.eevee.taa_render_samples = "JPEG", 88, 24
+        r.image_settings.file_format, r.image_settings.quality, t.escena.eevee.taa_render_samples = "JPEG", 88, 16
+        t.escena.eevee.shadow_pool_size = "512"          # con 256, en cinco lugares no alcanza y las sombras salen rayadas
         for camara in t.ficha["camaras"]:
             archivo = destino / f"{nombre}_{camara}.jpg"
-            if archivo.exists() and not op.rehacer:
+            if camara not in op.camaras or (archivo.exists() and not op.rehacer):
                 continue
             t.escena.timeline_markers.clear()
             t.escena.camera, r.filepath = t.camara_lista(camara, pulso=0), str(archivo)

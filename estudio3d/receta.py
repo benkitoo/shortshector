@@ -36,6 +36,7 @@ def armar(t, escenario, personaje=None, marca=None, camara=None, efectos=(), exp
     if expresion != "neutral" and expresion not in EXPRESIONES:
         raise ValueError(f"No existe la expresión «{expresion}». Opciones: neutral, {', '.join(EXPRESIONES)}")
     t.escenario(escenario)
+    t.escena.eevee.shadow_pool_size = "512"      # memoria para sombras: con menos, a 1080 x 1920 salen rayadas
     raiz = rig = None
     if personaje:
         raiz, rig = t.ubicar(personaje, marca)

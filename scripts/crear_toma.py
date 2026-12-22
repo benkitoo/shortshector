@@ -76,7 +76,7 @@ def listar():
     print("LUGARES")
     for nombre in ESCENARIOS:
         f = ficha_de(nombre)
-        print(f"  {nombre}: marcas {', '.join(f['marcas']) or 'ninguna'}; cámaras {', '.join([*f['camaras'], *(ENCUADRES if f['marcas'] else ())])}")
+        print(f"  {nombre}: marcas {', '.join(f['marcas']) or 'ninguna'}; cámaras {', '.join([*f['camaras'], *(c for c in ENCUADRES if any(c in m.get('camaras', ENCUADRES) for m in f['marcas'].values()))])}")
     print("PERSONAJES", ", ".join(PERSONAJES), "\nEFECTOS")
     for nombre, f in EFECTOS.items():
         print(f"  {nombre}: {f.__doc__.splitlines()[0]}")
@@ -99,7 +99,7 @@ def fondo_en_movimiento(op, salida):
     tira.frame_final_duration = fin
     base = tira.transform.scale_x
     for eje in ("scale_x", "scale_y"):
-        for cuadro, escala in ((1, 1.0), (fin, 1.07)):
+        for cuadro, escala in ((1, 1.01), (fin, 1.08)):
             setattr(tira.transform, eje, base * escala)
             tira.transform.keyframe_insert(eje, frame=cuadro)
     for f in e.animation_data.action.fcurves:
@@ -150,6 +150,8 @@ def main():
         sys.exit(1)
     e, r = t.escena, t.escena.render
     r.resolution_percentage, e.eevee.taa_render_samples, salto = CALIDADES[op.calidad]
+    if op.calidad != "final":
+        e.eevee.shadow_pool_size = "256"         # alcanza para tamaños chicos y pide menos memoria
     r.fps, e.frame_step = 30 // salto, salto
     r.resolution_x, r.resolution_y, r.resolution_percentage = *(round(v * r.resolution_percentage / 200) * 2 for v in (1080, 1920)), 100
     nombre = op.nombre or "_".join(x for x in (op.escenario, op.personaje, op.camara, *op.efectos) if x)
