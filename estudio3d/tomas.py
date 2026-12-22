@@ -58,7 +58,7 @@ class Toma:
             c.keyframe_insert("location", frame=cuadro)
             c.keyframe_insert("rotation_euler", frame=cuadro)
             if enfoque:
-                c.data.dof.focus_distance = v.length - .09
+                c.data.dof.focus_distance = v.length - min(.09, v.length * .05)   # apenas adelante: la cara, no la nuca
                 c.data.dof.keyframe_insert("focus_distance", frame=cuadro)
         for bloque in (c, c.data):
             for f in bloque.animation_data.action.fcurves if bloque.animation_data else ():
