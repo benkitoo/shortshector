@@ -27,6 +27,7 @@ Cada ejecución reemplaza el `.blend`. Si lo editaste a mano, guardalo antes con
 | `biblioteca/personajes` | Archivos `.blend` de personajes |
 | `biblioteca/escenarios` | Escenarios reutilizables |
 | `estudio3d/escenarios` | Código de los escenarios |
+| `aprendizaje` | Errores anteriores, reglas y control previo al render. Leer antes de animar |
 | `casos` | Guion, datos y fuentes de cada caso |
 | `estudio3d/rig` | Esqueleto, pesos y controles faciales |
 | `animaciones` | Escenas animadas |

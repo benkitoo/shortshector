@@ -12,6 +12,8 @@ Si Blender quedó en otra carpeta, cambiá la línea `set "BLENDER=..."` de los 
 
 Para trabajar con Claude, abrí esta carpeta en Claude Code o agregá el repositorio al proyecto, y pedile que lea este archivo y `README.md`.
 
+Antes de animar una toma nueva, leé `aprendizaje/README.md`.
+
 ## Qué está listo
 
 - Personajes: hombre base (aspecto aprobado: no cambiarlo sin guardar una copia), Nelson joven, Nelson mayor, Claudia adolescente y Claudia adulta.
