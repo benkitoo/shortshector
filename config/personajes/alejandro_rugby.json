@@ -1,0 +1,48 @@
+{
+  "nombre": "AlejandroRugby",
+  "escala_cabeza": 1.17,
+  "robustez_manos": 1.06,
+  "rostro": {
+    "cuadratura": 3.4,
+    "detalle_rasgos": 0.35,
+    "ancho_mandibula": 1.0,
+    "ancho_nariz": 0.9,
+    "largo_nariz": 0.9,
+    "ancho_boca": 0.92,
+    "grosor_labios": 1.0,
+    "tamano_ojos": 1.0,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 1.1,
+    "grosor_cejas": 1.05,
+    "barba_corta": 0.0,
+    "boca_suave": 1.0,
+    "detalle_orejas": 1.0
+  },
+  "colores": {
+    "piel": [
+      0.47,
+      0.27,
+      0.18
+    ],
+    "labios": [
+      0.37,
+      0.155,
+      0.115
+    ],
+    "cabello": [
+      0.055,
+      0.03,
+      0.014
+    ],
+    "iris": [
+      0.06,
+      0.075,
+      0.055
+    ]
+  },
+  "cabello": {
+    "estilo": "corto_lateral",
+    "volumen": 0.85
+  },
+  "ropa": "rugby_celeste"
+}

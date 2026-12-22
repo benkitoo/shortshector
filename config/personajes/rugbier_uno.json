@@ -1,0 +1,48 @@
+{
+  "nombre": "RugbierUno",
+  "escala_cabeza": 1.17,
+  "robustez_manos": 1.06,
+  "rostro": {
+    "cuadratura": 3.0,
+    "detalle_rasgos": 0.25,
+    "ancho_mandibula": 0.94,
+    "ancho_nariz": 1.05,
+    "largo_nariz": 0.92,
+    "ancho_boca": 0.92,
+    "grosor_labios": 1.0,
+    "tamano_ojos": 1.06,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 1.1,
+    "grosor_cejas": 0.88,
+    "barba_corta": 0.0,
+    "boca_suave": 1.0,
+    "detalle_orejas": 1.0
+  },
+  "colores": {
+    "piel": [
+      0.4,
+      0.215,
+      0.135
+    ],
+    "labios": [
+      0.37,
+      0.155,
+      0.115
+    ],
+    "cabello": [
+      0.014,
+      0.01,
+      0.008
+    ],
+    "iris": [
+      0.05,
+      0.03,
+      0.02
+    ]
+  },
+  "cabello": {
+    "estilo": "corto_lateral",
+    "volumen": 1.0
+  },
+  "ropa": "rugby_verde"
+}

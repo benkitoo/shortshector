@@ -80,6 +80,10 @@ Cada caso tiene su carpeta en `casos/NOMBRE`, con cuatro archivos: `guion.md`, `
 
 Los pasos 2 y 3 necesitan Python, numpy y ffmpeg, no Blender.
 
+El caso Puccio usa los mismos pasos, con `renderizar_puccio.bat`, `casos/puccio/sonido.py` y `--caso puccio`.
+
+Cada caso nuevo lleva también `publicacion.md`, con el título, la descripción, las etiquetas y el comentario fijado.
+
 Para un caso nuevo, copiá la carpeta `casos/madaf`. `estudio3d/tomas.py` trae personajes y escenarios de la biblioteca (`t.personaje`, `t.escenario`) y mueve la cámara (`t.plano`). `estudio3d/poses.py` tiene poses listas: sentar, apoyar las manos, sostener un objeto y respirar.
 
 ## Armar una toma rápido
@@ -163,7 +167,7 @@ Para sumar un peinado, agregá una función a `ESTILOS` en `cabello.py`. Para su
 
 ## Estado
 
-Listo: cinco personajes con rostro, expresiones, ropa y rig; 49 archivos de escenario, con efectos y armado automático de tomas; y las 13 tomas, el sonido y el montaje del caso Madaf.
+Listo: 13 personajes con rostro, expresiones, ropa y rig; 59 archivos de escenario, con efectos y armado automático de tomas; las 13 tomas del caso Madaf y las 19 del caso Puccio, cada uno con su sonido y su montaje.
 Todavía no: ciclos de caminata y labios sincronizados con la voz.
 
 Las tipografías de `recursos/fuentes` son Oswald, con licencia abierta (OFL).

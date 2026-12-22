@@ -13,7 +13,9 @@ BIBLIOTECA = Path(__file__).resolve().parent.parent / "biblioteca"
 
 # archivo: (nombre dentro del archivo, escala con la que se usa)
 PERSONAJES = {"joven": ("Joven", 1), "claudia": ("Claudia", .93), "claudia_adulta": ("ClaudiaAdulta", .95),
-              "mayor": ("Mayor", 1), "hombre_base": ("HombreBase", 1)}
+              "mayor": ("Mayor", 1), "hombre_base": ("HombreBase", 1),
+              "alejandro": ("Alejandro", 1), "alejandro_rugby": ("AlejandroRugby", 1), "padre": ("Padre", .98), "madre": ("Madre", .94),
+              "rugbier_uno": ("RugbierUno", 1), "rugbier_dos": ("RugbierDos", 1.02), "companero": ("Companero", 1.01), "cautiva": ("Cautiva", .93)}
 
 # distancia a la cara, lente, cuánto se baja la mira desde la cara, apertura y ángulo hacia el costado
 ENCUADRES = {"entero": (3.5, 48, .72, None, 14), "medio": (1.75, 52, .26, 4, 16), "corto": (1.15, 62, .07, 2.8, 14)}

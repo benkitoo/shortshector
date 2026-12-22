@@ -1,0 +1,32 @@
+[
+  {
+    "prenda": "pulover",
+    "color": [
+      0.27,
+      0.235,
+      0.19
+    ],
+    "tela": "algodon",
+    "desgaste": 1.0
+  },
+  {
+    "prenda": "jean",
+    "color": [
+      0.055,
+      0.055,
+      0.06
+    ],
+    "tela": "denim",
+    "desgaste": 0.6
+  },
+  {
+    "prenda": "botas",
+    "color": [
+      0.05,
+      0.04,
+      0.035
+    ],
+    "tela": "cuero",
+    "desgaste": 0.6
+  }
+]

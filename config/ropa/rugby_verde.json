@@ -1,0 +1,40 @@
+[
+  {
+    "prenda": "camiseta_rugby",
+    "color": [
+      0.03,
+      0.12,
+      0.06
+    ],
+    "tela": "algodon",
+    "desgaste": 0.7,
+    "franjas": [
+      [
+        0.5,
+        0.49,
+        0.44
+      ],
+      0.075
+    ]
+  },
+  {
+    "prenda": "jean",
+    "color": [
+      0.03,
+      0.034,
+      0.045
+    ],
+    "tela": "denim",
+    "desgaste": 0.6
+  },
+  {
+    "prenda": "botas",
+    "color": [
+      0.02,
+      0.017,
+      0.015
+    ],
+    "tela": "cuero",
+    "desgaste": 0.6
+  }
+]

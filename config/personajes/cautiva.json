@@ -1,0 +1,48 @@
+{
+  "nombre": "Cautiva",
+  "escala_cabeza": 1.17,
+  "robustez_manos": 0.92,
+  "rostro": {
+    "cuadratura": 2.9,
+    "detalle_rasgos": 1.25,
+    "ancho_mandibula": 0.86,
+    "ancho_nariz": 0.82,
+    "largo_nariz": 0.8,
+    "ancho_boca": 0.88,
+    "grosor_labios": 0.8,
+    "tamano_ojos": 1.07,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 0.9,
+    "grosor_cejas": 0.62,
+    "barba_corta": 0.0,
+    "boca_suave": 1.0,
+    "detalle_orejas": 1.0
+  },
+  "colores": {
+    "piel": [
+      0.47,
+      0.29,
+      0.21
+    ],
+    "labios": [
+      0.36,
+      0.19,
+      0.15
+    ],
+    "cabello": [
+      0.2,
+      0.19,
+      0.18
+    ],
+    "iris": [
+      0.07,
+      0.045,
+      0.025
+    ]
+  },
+  "cabello": {
+    "estilo": "melena",
+    "volumen": -0.45
+  },
+  "ropa": "cautiva"
+}

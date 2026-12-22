@@ -111,8 +111,11 @@ def ojo(color):
 TELAS = ("lona", "denim", "algodon", "cuero")
 
 
-def tela(nombre, color, tipo="lona", desgaste=1.0):
-    """Material de una prenda. En Blender se ajusta con los nodos COLOR y DESGASTE."""
+def tela(nombre, color, tipo="lona", desgaste=1.0, franjas=None):
+    """Material de una prenda. En Blender se ajusta con los nodos COLOR y DESGASTE.
+
+    `franjas` = (otro color, alto en metros) la hace a rayas horizontales.
+    """
     if tipo not in TELAS:
         raise ValueError(f"Tela desconocida: {tipo}. Opciones: {', '.join(TELAS)}")
     n = _Nodos(nombre)
@@ -120,11 +123,15 @@ def tela(nombre, color, tipo="lona", desgaste=1.0):
     tono.outputs[0].default_value = rgba(color)
     uso = n.nodo("ShaderNodeValue", name="DESGASTE", label="DESGASTE")
     uso.outputs[0].default_value = desgaste
-    uso = uso.outputs[0]
+    uso, tono = uso.outputs[0], tono.outputs[0]
+    if franjas:
+        otro, alto = franjas
+        z = n.nodo("ShaderNodeSeparateXYZ", {"Vector": n.reposo()}).outputs[2]
+        tono = n.mezclar(n.rango(n.cuenta("PINGPONG", z, alto), alto * .47, alto * .53), tono, rgba(otro))
 
     def c(factor):
         v = n.nodo("ShaderNodeVectorMath", operation="SCALE")
-        n.poner(v.inputs[0], tono.outputs[0])
+        n.poner(v.inputs[0], tono)
         v.inputs["Scale"].default_value = factor
         return v.outputs[0]
 
