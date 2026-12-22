@@ -6,7 +6,7 @@ sin restos ni violencia en pantalla. Ningún personaje representa a Cristian Gra
 import math
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from estudio3d.animacion import marcar_hueso, parpadear
 from estudio3d.efectos import desmoronar
@@ -144,7 +144,7 @@ def toma_07(t):
     respirar(rig, t.fin, (3, 0, 0), 1.5, 90)
     pose(rig, "columna1", (1, (2, 0, 1.2)), (70, (3, 3, 1.2)), (t.fin, (4, 6, 0)))
     pose(rig, "cuello", (1, (3, 8, 0)), (50, (3, 8, 0)), (88, (8, -8, 0)))
-    pose(rig, "cabeza", (1, (2, 14, 0)), (52, (2, 14, 0)), (94, (15, -20, 0)), (t.fin, (17, -22, 0)))
+    pose(rig, "cabeza", (1, (2, 14, 0)), (52, (2, 14, 0)), (94, (9, -20, 0)), (t.fin, (11, -22, 0)))
     t.plano((-1.25, -3.35, 1.62), (-.95, -2.55, 1.60), (.20, 1.4, 1.12), (.38, 1.5, 1.05), 36, pulso=.8)
 
 
@@ -162,12 +162,14 @@ def _casco(t, rig):
     copa = [p for p in puntos if p.z > alto - .11]
     cx, cy = [(min(p[i] for p in copa) + max(p[i] for p in copa)) / 2 for i in (0, 1)]
     r = max(math.hypot(p.x - cx, p.y - cy) for p in copa) + .012
-    base = alto - .115
-    perfil = [(r * 1.20, -.006), (r * 1.20, .004), (r * 1.02, .010), (r * 1.0, .05), (r * .90, .092), (r * .66, .125), (r * .34, .142), (0, .147)]
+    base = alto - .135
+    perfil = [(r * 1.12, -.006), (r * 1.12, .004), (r * 1.01, .010), (r * 1.0, .07), (r * .90, .112), (r * .66, .145), (r * .34, .162), (0, .167)]
     p = Pieza().torno((cx, cy, base), perfil, 48)
-    p.caja((cx, cy, base + .140), (.045, r * 1.15, .022))
+    p.caja((cx, cy, base + .160), (.045, r * 1.15, .022))
     o = p.crear("Casco", liso("Plastico casco", (.62, .40, .035), .38), t.col, .004)
-    mundo = o.matrix_world.copy()
+    # calzado hacia la nuca: al bajar la cabeza no se ve el interior desde atrás
+    centro = Matrix.Translation((cx, cy, base + .07))
+    mundo = centro @ Matrix.Rotation(math.radians(9), 4, "X") @ centro.inverted() @ o.matrix_world
     o.parent, o.parent_type, o.parent_bone = rig, "BONE", h.name
     o.matrix_world = mundo
 
