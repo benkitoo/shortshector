@@ -204,15 +204,15 @@ def arbol(col, x, y, escala=1.0, semilla=0, hojas=(.045, .085, .022), cantidad=6
                                    ((0, .1, 3.5, .85), (.8, .2, 3.3, .65), (-.8, 0, 3.4, .7), (.2, -.4, 4.0, .75))], cantidad, hojas, col, .085 * e)
 
 
-def pasto(col, nombre, x0, x1, y0, y1, cantidad, alto=.30, color=(.085, .115, .035), hueco=None, semilla=3):
-    """Matas de pasto. `hueco` = (x, y, radio) queda libre."""
+def pasto(col, nombre, x0, x1, y0, y1, cantidad, alto=.30, color=(.085, .115, .035), hueco=None, semilla=3, ancho=1.0):
+    """Matas de pasto. `hueco` = (x, y, radio) queda libre y `ancho` afina las hojas."""
     azar = np.random.default_rng(semilla)
     n = cantidad
     c = np.stack([azar.uniform(x0, x1, n), azar.uniform(y0, y1, n)], 1)
     if hueco:
         c = c[np.hypot(c[:, 0] - hueco[0], c[:, 1] - hueco[1]) > hueco[2] * azar.uniform(.8, 1.3, len(c))]
         n = len(c)
-    a, h, w = azar.uniform(0, 2 * np.pi, n), alto * azar.uniform(.35, 1.1, n), .010 + .012 * azar.random(n)
+    a, h, w = azar.uniform(0, 2 * np.pi, n), alto * azar.uniform(.35, 1.1, n), (.010 + .012 * azar.random(n)) * ancho
     d, incl = np.stack([np.cos(a), np.sin(a)], 1), azar.normal(0, .35, (n, 2)) * h[:, None]
     v = np.zeros((n, 3, 3))
     v[:, 0, :2], v[:, 1, :2], v[:, 2, :2], v[:, 2, 2] = c - d * w[:, None], c + d * w[:, None], c + incl, h

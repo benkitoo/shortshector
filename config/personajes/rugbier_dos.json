@@ -1,0 +1,48 @@
+{
+  "nombre": "RugbierDos",
+  "escala_cabeza": 1.17,
+  "robustez_manos": 1.06,
+  "rostro": {
+    "cuadratura": 3.6,
+    "detalle_rasgos": 0.25,
+    "ancho_mandibula": 1.04,
+    "ancho_nariz": 0.95,
+    "largo_nariz": 0.84,
+    "ancho_boca": 0.92,
+    "grosor_labios": 1.0,
+    "tamano_ojos": 1.06,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 1.1,
+    "grosor_cejas": 0.8,
+    "barba_corta": 0.0,
+    "boca_suave": 1.0,
+    "detalle_orejas": 1.0
+  },
+  "colores": {
+    "piel": [
+      0.52,
+      0.31,
+      0.22
+    ],
+    "labios": [
+      0.37,
+      0.155,
+      0.115
+    ],
+    "cabello": [
+      0.16,
+      0.095,
+      0.04
+    ],
+    "iris": [
+      0.07,
+      0.1,
+      0.13
+    ]
+  },
+  "cabello": {
+    "estilo": "flequillo",
+    "volumen": 0.8
+  },
+  "ropa": "rugby_bordo"
+}

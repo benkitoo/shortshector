@@ -1,0 +1,48 @@
+{
+  "nombre": "Companero",
+  "escala_cabeza": 1.17,
+  "robustez_manos": 1.06,
+  "rostro": {
+    "cuadratura": 3.3,
+    "detalle_rasgos": 0.25,
+    "ancho_mandibula": 1.06,
+    "ancho_nariz": 1.1,
+    "largo_nariz": 0.84,
+    "ancho_boca": 0.92,
+    "grosor_labios": 1.0,
+    "tamano_ojos": 1.06,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 1.1,
+    "grosor_cejas": 1.1,
+    "barba_corta": 0.45,
+    "boca_suave": 1.0,
+    "detalle_orejas": 1.0
+  },
+  "colores": {
+    "piel": [
+      0.45,
+      0.25,
+      0.165
+    ],
+    "labios": [
+      0.37,
+      0.155,
+      0.115
+    ],
+    "cabello": [
+      0.03,
+      0.017,
+      0.01
+    ],
+    "iris": [
+      0.1,
+      0.055,
+      0.025
+    ]
+  },
+  "cabello": {
+    "estilo": "corto_lateral",
+    "volumen": 0.6
+  },
+  "ropa": "rugby_azul"
+}

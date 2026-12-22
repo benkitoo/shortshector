@@ -1,0 +1,48 @@
+{
+  "nombre": "Padre",
+  "escala_cabeza": 1.17,
+  "robustez_manos": 1.06,
+  "rostro": {
+    "cuadratura": 2.9,
+    "detalle_rasgos": 1.1,
+    "ancho_mandibula": 0.86,
+    "ancho_nariz": 1.12,
+    "largo_nariz": 1.08,
+    "ancho_boca": 0.92,
+    "grosor_labios": 0.85,
+    "tamano_ojos": 0.96,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 0.88,
+    "grosor_cejas": 1.2,
+    "barba_corta": 0.12,
+    "boca_suave": 0.6,
+    "detalle_orejas": 1.0
+  },
+  "colores": {
+    "piel": [
+      0.45,
+      0.26,
+      0.18
+    ],
+    "labios": [
+      0.32,
+      0.15,
+      0.12
+    ],
+    "cabello": [
+      0.085,
+      0.075,
+      0.065
+    ],
+    "iris": [
+      0.1,
+      0.055,
+      0.025
+    ]
+  },
+  "cabello": {
+    "estilo": "corto_lateral",
+    "volumen": 0.18
+  },
+  "ropa": "padre"
+}

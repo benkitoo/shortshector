@@ -34,6 +34,8 @@
 | De noche, la luz cenital dejaba la cara negra | `armar()` suma una luz suave de cara. En tomas a mano, usar `t.luz_de_cara(rig)` |
 | Gotas de lluvia enormes pegadas al lente | Los efectos se ubican a partir de la cámara: primero la cámara, después los efectos |
 | El video final salió corrupto porque dos exportaciones escribían el mismo archivo | Antes de volver a exportar, comprobar que la anterior terminó |
+| Las manos quedaban 1,6 cm arriba de la mesa | La altura de la mesa en la marca se mide desde el piso donde apoya el personaje, no desde cero. Medir la mano contra la tapa |
+| Blender se cerraba al ocultar objetos en un recorrido | Recorrer una lista fija (`t.objetos_del_escenario`), no `col.all_objects`, cuando se cambian objetos |
 
 ## Por qué no se vieron a tiempo
 

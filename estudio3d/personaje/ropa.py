@@ -55,7 +55,7 @@ def _tira(puntos, afuera, ancho, alto):
 
 def _material(nombre, ficha, tela):
     """Material propio de la prenda, según los valores de su ficha."""
-    return materiales.tela(f"Ropa {nombre}", ficha["color"], ficha.get("tela", tela), ficha.get("desgaste", 1.0))
+    return materiales.tela(f"Ropa {nombre}", ficha["color"], ficha.get("tela", tela), ficha.get("desgaste", 1.0), ficha.get("franjas"))
 
 
 def camiseta(ficha, col):
@@ -258,7 +258,26 @@ def pulover(ficha, col):
     return objetos
 
 
-PRENDAS = {"pulover": pulover, "camiseta": camiseta, "campera": campera, "jean": jean, "botas": botas}
+def camiseta_rugby(ficha, col):
+    """Camiseta de rugby de mangas largas, a rayas, con cuello y puños blancos. Sin escudos."""
+    objetos = pulover(ficha, col)
+    blanco = materiales.tela("Ropa Cuello rugby", ficha.get("cuello", (.55, .54, .50)), "algodon", .5)
+    for o in objetos:
+        if o.name.startswith("PuloverCuello"):
+            o.data.materials[0] = blanco
+    a = np.linspace(.20, 2 * np.pi - .20, 60)[None, :]            # cuello doblado, más chico que el de la campera
+    perfil = np.array([(.000, -.012), (.002, .010), (.006, .026), (.012, .028), (.020, .016), (.029, -.006), (.033, -.016)])
+    fuera, sube = perfil[:, 0:1], perfil[:, 1:2]
+    punta = campana(np.minimum(a, 2 * np.pi - a), .20, .42)
+    cae = suave(.4, 1, np.linspace(0, 1, 7))[:, None]
+    base = 1.490 - .030 * suave(1.6, .2, np.minimum(a, 2 * np.pi - a))
+    g = np.stack(np.broadcast_arrays((.076 + fuera * 1.1) * np.sin(a), .030 - (.075 + fuera) * np.cos(a) - .004 * punta * cae,
+                                     base + sube - .024 * punta * cae), axis=-1)
+    objetos.append(malla_de_rejilla("RugbyCuello", g, blanco, col, False, grosor=.003, subdivision=1))
+    return objetos
+
+
+PRENDAS = {"camiseta_rugby": camiseta_rugby, "pulover": pulover, "camiseta": camiseta, "campera": campera, "jean": jean, "botas": botas}
 
 
 def vestir(conjunto, col, nombre):

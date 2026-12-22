@@ -16,9 +16,10 @@ Antes de animar una toma nueva, leé `aprendizaje/README.md`.
 
 ## Qué está listo
 
-- Personajes: hombre base (aspecto aprobado: no cambiarlo sin guardar una copia), Nelson joven, Nelson mayor, Claudia adolescente y Claudia adulta.
-- 49 archivos de escenario en `biblioteca/escenarios`, con marcas, cámaras y efectos listos. Para armar una toma: `nueva_toma.bat`. Ver «Armar una toma rápido» en `README.md`.
-- Caso Madaf: guion, fuentes, narración, 13 tomas animadas, música, efectos, subtítulos y montaje.
+- Personajes: hombre base (aspecto aprobado: no cambiarlo sin guardar una copia), Nelson joven, Nelson mayor, Claudia adolescente y Claudia adulta. Del caso Puccio: Alejandro (de calle y de rugby), el padre, la madre, dos rugbiers, un compañero y la mujer rescatada.
+- 59 archivos de escenario en `biblioteca/escenarios`, con marcas, cámaras y efectos listos. Para armar una toma: `nueva_toma.bat`. Ver «Armar una toma rápido» en `README.md`.
+- Caso Madaf: guion, fuentes, narración, 13 tomas animadas, música, efectos, subtítulos y montaje. Aprobado: no cambiarlo.
+- Caso Puccio: guion refinado, fuentes, narración, 19 tomas animadas, música, efectos y subtítulos. Para renderizarlo con placa de video: `renderizar_puccio.bat`.
 
 Los pasos para armar el video están en `README.md`, en «Hacer un Short completo». Las decisiones de cada toma, en `casos/madaf/plan_de_tomas.md`.
 
