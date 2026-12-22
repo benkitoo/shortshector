@@ -59,14 +59,14 @@ def _linea(desde, hasta, estilo, texto, capa=1):
 
 def subtitulos(m, total):
     s = ENCABEZADO
-    for desde, hasta, frase in m.SUBTITULOS:
+    for desde, hasta, frase, *alto in m.SUBTITULOS:
         partes = [p.strip() for p in frase.split("|")]
         largos = [len(p) + 3 for p in partes]
         t = desde
         for p, n in zip(partes, largos):
             fin = t + (hasta - desde) * n / sum(largos)
             p = re.sub(r"\*(.+?)\*", lambda x: "{" + DORADO + "}" + x[1] + r"{\1c&HF4F4F4&}", p)
-            s += _linea(t, fin, "Sub", r"{\pos(540,1335)\blur1.2\fad(50,40)\fscx90\fscy90\t(0,110,\fscx100\fscy100)}" + p)
+            s += _linea(t, fin, "Sub", r"{\pos(540," + str(alto[0] if alto else 1335) + r")\blur1.2\fad(50,40)\fscx90\fscy90\t(0,110,\fscx100\fscy100)}" + p)
             t = fin
     for desde, hasta, chico, grande in m.TITULOS:
         s += _linea(desde, hasta, "Grande", r"{\pos(540,305)\blur1\fad(350,350)\fsp0\t(0,3000,\fsp10)}" + grande)
@@ -87,7 +87,7 @@ def main():
     p.add_argument("--caso", default="madaf")
     p.add_argument("--tomas", type=Path)
     p.add_argument("--salida", type=Path)
-    p.add_argument("--calidad", type=int, default=17, help="crf de x264: menos es mejor")
+    p.add_argument("--calidad", type=int, default=20, help="crf de x264: menos es mejor")
     p.add_argument("--rapido", action="store_true", help="codifica rápido, para pruebas")
     op = p.parse_args()
     carpeta = (op.tomas or PROYECTO / f"salida/videos/{op.caso}").resolve()
@@ -115,7 +115,7 @@ def main():
         else:
             tramos.append((f"v{i}", cuadros, cola))
     filtros.append("".join(f"[{t[0]}]" for t in tramos) + f"concat=n={len(tramos)}:v=1[todo]")
-    filtros.append(f"[todo]vignette=angle=PI/5.2,noise=alls=5:allf=t,fade=in:st=0:d=0.35,ass=filename={ass.name}:fontsdir=fuentes,"
+    filtros.append(f"[todo]eq=gamma=1.13:saturation=1.04,vignette=angle=PI/7,noise=alls=3:allf=t,fade=in:st=0:d=0.35,ass=filename={ass.name}:fontsdir=fuentes,"
                    f"fade=out:st={total - .35}:d=0.35[video]")
     filtros.append(f"[{len(tiempos)}:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[audio]")
     # ffmpeg corre en la carpeta de salida para no tener que escapar rutas de Windows en los filtros
@@ -125,7 +125,7 @@ def main():
         (fuentes / f.name).write_bytes(f.read_bytes())
     subprocess.run(["ffmpeg", "-v", "error", "-y", *entradas, "-i", str(mezcla), "-filter_complex", ";".join(filtros),
                     "-map", "[video]", "-map", "[audio]", "-t", str(total), "-c:v", "libx264", "-crf", str(op.calidad),
-                    "-preset", "ultrafast" if op.rapido else "slow", "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "256k",
+                    "-maxrate", "12M", "-bufsize", "24M", "-preset", "ultrafast" if op.rapido else "medium", "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "256k",
                     "-movflags", "+faststart", str(salida)], cwd=salida.parent, check=True)
     for f in fuentes.iterdir():
         f.unlink()

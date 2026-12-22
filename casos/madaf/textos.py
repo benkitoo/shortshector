@@ -1,6 +1,7 @@
 """Textos en pantalla del caso Madaf. Los tiempos salen de la narración, en segundos.
 
 En los subtítulos, `|` separa lo que se ve de una vez y `*palabra*` la destaca.
+Un cuarto valor cambia la altura del texto (de 0, arriba, a 1920).
 """
 
 SUBTITULOS = [
@@ -12,7 +13,7 @@ SUBTITULOS = [
     (20.94, 23.20, "Las sospechas | caen sobre *Nelson*."), (23.87, 25.10, "Lo detuvieron | recién"), (25.16, 27.35, "en *1993*."),
     (27.81, 29.10, "Según su | abogado,"), (29.19, 31.30, "confesó el crimen | bajo *tortura*."),
     (31.65, 33.05, "Estuvo *preso*"), (33.09, 35.60, "hasta *1995*,"), (36.03, 36.90, "cuando lo | liberaron"), (36.97, 38.40, "por falta | de *pruebas*."),
-    (38.86, 39.95, "Tres años | después,"), (40.01, 42.05, "en *1998*,"), (42.43, 44.50, "se confirmó algo | que *nadie* esperaba."),
+    (38.86, 39.95, "Tres años | después,", 1520), (40.01, 42.05, "en *1998*,", 1520), (42.43, 44.50, "se confirmó algo | que *nadie* esperaba.", 1520),
     (46.05, 48.20, "Claudia Díaz | estaba *viva*."),
     (48.73, 49.95, "Se había ido | de su casa"), (49.99, 51.60, "por *violencia* | *familiar*"), (51.77, 53.15, "y vivía en | *San Juan*,"),
     (53.23, 54.80, "con su *propia* | *familia*."),
