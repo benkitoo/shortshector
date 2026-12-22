@@ -68,6 +68,20 @@ La prueba de cuerpo entero está en `animaciones/prueba_cuerpo.blend`. Para rend
 
 `scripts/escena_madaf_interrogatorio.py` junta el personaje y la sala, anima la actuación y las tres cámaras, y crea `animaciones/madaf_01_interrogatorio.blend`. Con `-- --render --escala 50` también genera el video. Para hacerlo con doble clic, usá `renderizar_madaf.bat`. Renderiza a 15 cuadros por segundo; con `--fps 30`, el doble de cuadros.
 
+## Hacer un Short completo
+
+Cada caso tiene su carpeta en `casos/NOMBRE`, con cuatro archivos: `guion.md`, `tomas.py` (qué pasa en cada toma y cuándo), `sonido.py` (música y efectos) y `textos.py` (subtítulos y fechas).
+
+1. `renderizar_short.bat` genera las tomas en `salida/videos/madaf/`. Si se corta, volvé a abrirlo: saltea las terminadas. Para un borrador rápido, agregá `--saltar 5 --escala 30`. Para rehacer una sola, `--tomas 3 --rehacer`.
+2. `python casos/madaf/sonido.py` mezcla la voz con la música y los efectos.
+3. `python scripts/montar_short.py --caso madaf` une todo en `salida/videos/madaf_final.mp4`.
+
+Los pasos 2 y 3 necesitan Python, numpy y ffmpeg, no Blender.
+
+Para un caso nuevo, copiá la carpeta `casos/madaf`. `estudio3d/tomas.py` trae personajes y escenarios de la biblioteca (`t.personaje`, `t.escenario`) y mueve la cámara (`t.plano`). `estudio3d/poses.py` tiene poses listas: sentar, apoyar las manos, sostener un objeto y respirar.
+
+Escenarios disponibles: `sala_interrogatorio`, `heladeria`, `heladeria_noche`, `celda`, `casa_frente`, `cocina`, `almanaque` y `expediente`.
+
 ## Cambiar la ropa
 
 - **En Blender:** cada prenda tiene su material (`Ropa Campera`, `Ropa Jean`, etc.). En el editor de sombreado, cambiá los nodos `COLOR` y `DESGASTE`.
@@ -84,5 +98,7 @@ Para sumar un peinado, agregá una función a `ESTILOS` en `cabello.py`. Para su
 
 ## Estado
 
-Listo: personaje masculino base con rostro, cinco expresiones, ropa, rig corporal y facial, animaciones de prueba y la sala de interrogatorio.
-Todavía no: ciclos de caminata y voz sincronizada.
+Listo: cinco personajes con rostro, expresiones, ropa y rig; ocho escenarios; y las 13 tomas, el sonido y el montaje del caso Madaf.
+Todavía no: ciclos de caminata y labios sincronizados con la voz.
+
+Las tipografías de `recursos/fuentes` son Oswald, con licencia abierta (OFL).

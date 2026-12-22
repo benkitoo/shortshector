@@ -5,7 +5,7 @@ Uso, desde la carpeta del proyecto:
 
 Si se corta, volvé a correrlo: saltea las tomas que ya terminaron.
 Opciones: --tomas 1 5 (solo esas), --rehacer (aunque ya existan), --escala N (tamaño en porcentaje),
---muestras N (calidad), --cuadros 1 70 (solo esos cuadros, en PNG), --guardar (deja el .blend de cada toma en animaciones/).
+--muestras N (calidad), --saltar 5 (borrador: un cuadro de cada 5), --cuadros 1 70 (solo esos cuadros, en PNG), --guardar (deja el .blend de cada toma en animaciones/).
 """
 import argparse
 import importlib.util
@@ -29,6 +29,7 @@ def main():
     p.add_argument("--escala", type=int, default=100)
     p.add_argument("--muestras", type=int, default=24)
     p.add_argument("--cuadros", type=int, nargs="+")
+    p.add_argument("--saltar", type=int, choices=(1, 2, 3, 5, 6, 10), default=1)
     p.add_argument("--guardar", action="store_true")
     op = p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
@@ -48,6 +49,7 @@ def main():
         armar(toma)
         e, r = toma.escena, toma.escena.render
         r.resolution_percentage, e.eevee.taa_render_samples = op.escala, op.muestras
+        r.fps, e.frame_step = 30 // op.saltar, op.saltar
         if op.guardar:
             bpy.context.preferences.filepaths.save_version = 0
             bpy.ops.wm.save_as_mainfile(filepath=str(PROYECTO / f"animaciones/{op.caso}_toma_{numero:02d}.blend"), compress=True)
@@ -65,8 +67,8 @@ def main():
         r.filepath = str(parcial)
         bpy.ops.render.render(animation=True)
         parcial.replace(final)
-        total = time.time() - inicio
-        print(f"TOMA {numero:02d} LISTA: {toma.fin} cuadros en {total / 60:.1f} minutos ({total / toma.fin:.1f} s por cuadro)", flush=True)
+        total, cuadros = time.time() - inicio, len(range(1, toma.fin + 1, op.saltar))
+        print(f"TOMA {numero:02d} LISTA: {cuadros} cuadros en {total / 60:.1f} minutos ({total / cuadros:.1f} s por cuadro)", flush=True)
     print("CORTO COMPLETO" if not op.cuadros else "CUADROS LISTOS")
 
 
