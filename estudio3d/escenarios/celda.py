@@ -53,11 +53,11 @@ def celda(col):
     p.crear("Marcas", liso("Rayas", (.42, .40, .35), .9), col)
     # el sol entra por la ventana y dibuja los barrotes
     d = bpy.data.lights.new("Sol ventana", "SPOT")
-    d.energy, d.color, d.spot_size, d.spot_blend, d.shadow_soft_size = 6500, (1, .84, .62), .42, .2, .022
+    d.energy, d.color, d.spot_size, d.spot_blend, d.shadow_soft_size = 3000, (1, .84, .62), .42, .5, .045
     o = bpy.data.objects.new("Sol ventana", d)
     o.location = (-5.25, -2.27, 5.77)
     o.rotation_euler = (Vector((0, -.12, 1.12)) - o.location).to_track_quat("-Z", "Y").to_euler()
     col.objects.link(o)
-    luz("Rebote", (.95, -.9, 1.9), (0, .3, .8), 13, .9, (.80, .82, .95), col)
-    luz("Pasillo", (0, -3.2, 2.4), (0, 0, 1), 34, 1.2, (.60, .74, 1), col)
+    luz("Rebote", (.95, -.9, 1.9), (0, .3, .8), 22, .9, (.80, .82, .95), col)
+    luz("Pasillo", (0, -3.2, 2.4), (0, 0, 1), 52, 1.2, (.60, .74, 1), col)
     return ((.018, .022, .030, 1),)
