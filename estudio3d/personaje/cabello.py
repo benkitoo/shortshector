@@ -5,13 +5,18 @@ from ..geometria import campana, malla_de_rejilla, ruido, suave
 from .cabeza import Z_MENTON
 
 
-def corto_lateral(craneo, volumen, mats, col):
-    """Corto a los costados y peinado hacia un lado arriba."""
+def corto_lateral(craneo, volumen, mats, col, flequillo=0.0):
+    """Corto a los costados y peinado hacia un lado arriba.
+
+    `flequillo` son los metros que baja el pelo sobre la frente.
+    """
     g, n = craneo.rejilla, craneo.normal
     h = g[..., 2] - Z_MENTON
     ang = np.degrees(np.minimum(craneo.theta, 2 * np.pi - craneo.theta))[None, :]
     linea = np.interp(ang, [0, 30, 48, 58, 68, 75, 81, 88, 98, 112, 130, 180],
                       [.206, .207, .203, .192, .165, .118, .114, .140, .134, .104, .066, .052])
+    puntas = 1 + .30 * np.sin(ang * .52 + 1) + .18 * np.sin(ang * 1.13)
+    linea = linea - flequillo * puntas * (1 - suave(30, 62, ang))
     linea = linea + .006 * ruido(np.stack(np.broadcast_arrays(ang * .11, h * 0, h * 0), axis=-1))
     dentro = suave(-.004, .016, h - linea)
     x, y = g[..., 0], g[..., 1]
@@ -33,7 +38,12 @@ def corto_lateral(craneo, volumen, mats, col):
                              atributos={"hebra": hebra, "largo": largo})]
 
 
-ESTILOS = {"corto_lateral": corto_lateral}
+def flequillo(craneo, volumen, mats, col):
+    """Como corto_lateral, con mechones caídos sobre la frente: rejuvenece."""
+    return corto_lateral(craneo, volumen, mats, col, flequillo=.022)
+
+
+ESTILOS = {"corto_lateral": corto_lateral, "flequillo": flequillo}
 
 
 def crear_cabello(craneo, config, mats, col):

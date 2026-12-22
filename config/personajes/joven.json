@@ -1,0 +1,27 @@
+{
+  "nombre": "Joven",
+  "escala_cabeza": 1.17,
+  "robustez_manos": 1.06,
+  "rostro": {
+    "cuadratura": 3.2,
+    "detalle_rasgos": 0.25,
+    "ancho_mandibula": 0.90,
+    "ancho_nariz": 0.94,
+    "largo_nariz": 0.84,
+    "ancho_boca": 1.0,
+    "grosor_labios": 1.12,
+    "tamano_ojos": 1.06,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 1.10,
+    "grosor_cejas": 0.88,
+    "barba_corta": 0.0
+  },
+  "colores": {
+    "piel": [0.45, 0.25, 0.165],
+    "labios": [0.34, 0.125, 0.10],
+    "cabello": [0.022, 0.013, 0.008],
+    "iris": [0.10, 0.055, 0.025]
+  },
+  "cabello": { "estilo": "flequillo", "volumen": 0.62 },
+  "ropa": "joven"
+}

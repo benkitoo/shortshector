@@ -1,12 +1,12 @@
 # Seguir en otra computadora
 
-Estado al 21 de diciembre de 2026.
+Estado al 22 de diciembre de 2026.
 
 ## Preparar la compu
 
 1. Instalá Blender 4.5 LTS en la carpeta que propone el instalador.
 2. Descargá este repositorio: botón **Code > Download ZIP**, o `git clone`.
-3. Doble clic en `renderizar_madaf.bat`. Genera la toma del interrogatorio en `salida\videos\madaf_01_interrogatorio.mp4`. Reemplaza `animaciones\madaf_01_interrogatorio.blend`.
+3. Doble clic en `renderizar_madaf.bat`. Genera la toma del interrogatorio en `salida\videos\madaf_01_interrogatorio.mp4`. Reemplaza `animaciones\madaf_01_interrogatorio.blend`. Al final muestra cuánto tardó cada cuadro.
 
 Si Blender quedó en otra carpeta, cambiá la línea `set "BLENDER=..."` de los `.bat`.
 
@@ -15,6 +15,7 @@ Para trabajar con Claude, abrí esta carpeta en Claude Code o agregá el reposit
 ## Qué está listo
 
 - Personaje masculino con ropa, seis expresiones y rig de cuerpo y cara. Aspecto aprobado: no cambiarlo sin guardar una copia.
+- Nelson joven: `config/personajes/joven.json`. Es una versión aparte, con flequillo y campera de jean.
 - Sala de interrogatorio reutilizable.
 - Toma del interrogatorio: 6 segundos, tres cámaras, animada. Falta el render final.
 - Guion y fuentes del caso, en `casos/madaf`.
@@ -22,12 +23,11 @@ Para trabajar con Claude, abrí esta carpeta en Claude Code o agregá el reposit
 ## Qué falta para el Short
 
 1. Renderizar la toma del interrogatorio y revisarla en movimiento.
-2. Definir el plan de tomas. Aprobado: animar cerca de la mitad y resolver el resto con imágenes fijas, zoom lento, textos y fechas, a 15 cuadros por segundo.
-3. Personaje de Claudia y otros escenarios.
-4. Voz, música y efectos. El guion pide una pausa y un cambio de música antes de «Claudia Díaz estaba viva».
-5. Edición final en 9:16 con subtítulos.
+2. Construir los escenarios y personajes que marca el plan de tomas. Aprobado: animar cerca de la mitad y resolver el resto con imágenes fijas, zoom lento, textos y fechas, a 15 cuadros por segundo.
+3. Voz, música y efectos. El guion pide una pausa y un cambio de música antes de «Claudia Díaz estaba viva».
+4. Edición final en 9:16 con subtítulos.
 
-El personaje actual aparenta más de 19 años. Para Nelson convendría una versión más joven, hecha con otra ficha en `config/personajes`.
+El plan completo, con cada toma y su duración, está en `casos/madaf/plan_de_tomas.md`.
 
 ## Velocidad del render
 

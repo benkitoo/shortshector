@@ -5,11 +5,12 @@ Reconstrucción sobria: no muestra violencia. El personaje es ficticio y no busc
 Uso, desde la carpeta del proyecto:
     blender --background --factory-startup --python scripts/escena_madaf_interrogatorio.py -- --render --escala 50
 
-Antes hay que tener hombre_base_rig.blend y sala_interrogatorio.blend en la biblioteca.
-Opciones: --escala N (tamaño en porcentaje), --muestras N (calidad), --fps 15 o 30 (15 tarda la mitad), --cuadros A B (guarda solo esos cuadros, en PNG).
+Antes hay que tener joven_rig.blend y sala_interrogatorio.blend en la biblioteca.
+Opciones: --personaje NOMBRE (por defecto, joven), --escala N (tamaño en porcentaje), --muestras N (calidad), --fps 15 o 30 (15 tarda la mitad), --cuadros A B (guarda solo esos cuadros, en PNG).
 """
 import argparse
 import sys
+import time
 from pathlib import Path
 
 import bpy
@@ -131,6 +132,7 @@ def camaras(escena):
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--personaje", default="joven")
     p.add_argument("--render", action="store_true")
     p.add_argument("--escala", type=int, default=100)
     p.add_argument("--muestras", type=int, default=16)
@@ -138,15 +140,16 @@ def main():
     p.add_argument("--cuadros", type=int, nargs=2)
     op = p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
-    bpy.ops.wm.open_mainfile(filepath=str(PROYECTO / "biblioteca/personajes/hombre_base_rig.blend"))
+    bpy.ops.wm.open_mainfile(filepath=str(PROYECTO / f"biblioteca/personajes/{op.personaje}_rig.blend"))
     e = bpy.context.scene
+    raiz = next(o for o in e.objects if o.name.endswith("_Raiz"))
     quitar_estudio(e)
     traer_escenario(e, "sala_interrogatorio")
-    actuar(bpy.data.objects["HombreBase_Raiz"], bpy.data.objects["HombreBase_Rig"])
+    actuar(raiz, next(o for o in raiz.children if o.type == "ARMATURE"))
     camaras(e)
 
     configurar_eevee(e, muestras=op.muestras)
-    aligerar(e, bpy.data.objects["HombreBase_Raiz"], [(67, DURACION)])
+    aligerar(e, raiz, [(67, DURACION)])
     e.frame_start, e.frame_end = 1, DURACION
     e.render.fps, e.frame_step = op.fps, 30 // op.fps      # la animación está marcada a 30
     e.render.resolution_percentage = op.escala
@@ -164,7 +167,11 @@ def main():
         e.render.image_settings.file_format = "PNG"
         e.render.filepath = str(PROYECTO / "salida/videos/cuadros/madaf_01_")
     if op.render or op.cuadros:
+        inicio = time.time()
         bpy.ops.render.render(animation=True)
+        cuadros = len(range(e.frame_start, e.frame_end + 1, e.frame_step))
+        total = time.time() - inicio
+        print(f"TIEMPO: {cuadros} cuadros en {total / 60:.1f} minutos ({total / cuadros:.1f} segundos por cuadro)")
 
 
 if __name__ == "__main__":

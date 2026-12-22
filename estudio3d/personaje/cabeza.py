@@ -99,12 +99,12 @@ class Craneo:
         linea = .0195 + (NARIZ + .006 - h) * .42
         d = d - (.0016 * fino + .0030 * g["surco"]) * campana(s, linea, .0042) * suave(BOCA - .002, BOCA + .012, h) * (1 - suave(NARIZ, NARIZ + .012, h))
         # arrugas de expresión: frente y entrecejo
-        ancho_frente = 1 - suave(.030, .056, s)
+        ancho_frente = (1 - suave(.030, .056, s)) * fino / .55     # una cara más lisa se arruga menos
         for k in range(3):
             onda = CEJA + .0190 + .0115 * k + .0025 * np.cos(x * 95)
             d = d - .0022 * g["frente"] * ancho_frente * campana(h, onda, .0024)
             d = d + .0012 * g["frente"] * ancho_frente * campana(h, onda + .0055, .0032)
-        d = d - .0030 * g["entrecejo"] * campana(s, .0062, .0021) * campana(h, CEJA + .003, .0100)
+        d = d - .0030 * fino / .55 * g["entrecejo"] * campana(s, .0062, .0021) * campana(h, CEJA + .003, .0100)
         d = d + .0022 * g["entrecejo"] * campana(s, .0125, .0055) * campana(h, CEJA, .0080)
         return d
 
