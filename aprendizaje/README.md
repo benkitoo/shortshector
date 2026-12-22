@@ -3,7 +3,7 @@
 Errores que ya pasaron y cómo no repetirlos. **Leer antes de animar una toma nueva y otra vez antes de renderizarla.**
 
 - `errores.md`: cada error, su causa y la regla que queda.
-- `aprobado.md`: lo que a Ben le gustó y conviene repetir.
+- `aprobado.md`: lo que gustó y conviene repetir.
 - `imagenes/`: cuadros de los errores, para reconocerlos.
 
 ## Control antes del render final

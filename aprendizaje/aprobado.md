@@ -1,6 +1,6 @@
 # Lo que funcionó
 
-Ben aprobó el Short del caso Madaf: «me gustó, lo demás perfecto». Salvo el helado y la puerta, tomarlo como referencia para los próximos.
+El Short del caso Madaf quedó aprobado. Salvo el helado y la puerta, tomarlo como referencia para los próximos.
 
 - **Estilo:** personajes de formas simples con luz de cine, tono de documental policial, sin nada infantil.
 - **Ritmo:** 13 tomas en 68,5 segundos, con la cámara siempre en movimiento lento.

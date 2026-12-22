@@ -1,6 +1,6 @@
 # Errores y reglas
 
-## Marcados por Ben
+## Marcados al ver los videos
 
 ### El helado se ve mal cuando Nelson lo toma
 - **Dónde:** caso Madaf, toma 3 (segundos 8,5 a 13). `imagenes/helado_no_llega_a_la_boca.jpg`
