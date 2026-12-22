@@ -6,7 +6,7 @@ Estado al 22 de diciembre de 2026.
 
 1. Instalá Blender 4.5 LTS en la carpeta que propone el instalador.
 2. Descargá este repositorio: botón **Code > Download ZIP**, o `git clone`.
-3. Doble clic en `renderizar_short.bat`. Genera las 13 tomas en `salida\videos\madaf`. Si se corta, volvé a abrirlo y sigue.
+3. Para una toma nueva, doble clic en `nueva_toma.bat`. Para rehacer el corto de Madaf, `renderizar_short.bat`: genera las 13 tomas en `salida\videos\madaf`. Si se corta, volvé a abrirlo y sigue.
 
 Si Blender quedó en otra carpeta, cambiá la línea `set "BLENDER=..."` de los `.bat`.
 
@@ -17,7 +17,7 @@ Antes de animar una toma nueva, leé `aprendizaje/README.md`.
 ## Qué está listo
 
 - Personajes: hombre base (aspecto aprobado: no cambiarlo sin guardar una copia), Nelson joven, Nelson mayor, Claudia adolescente y Claudia adulta.
-- Ocho escenarios reutilizables, en `biblioteca/escenarios`.
+- 49 archivos de escenario en `biblioteca/escenarios`, con marcas, cámaras y efectos listos. Para armar una toma: `nueva_toma.bat`. Ver «Armar una toma rápido» en `README.md`.
 - Caso Madaf: guion, fuentes, narración, 13 tomas animadas, música, efectos, subtítulos y montaje.
 
 Los pasos para armar el video están en `README.md`, en «Hacer un Short completo». Las decisiones de cada toma, en `casos/madaf/plan_de_tomas.md`.

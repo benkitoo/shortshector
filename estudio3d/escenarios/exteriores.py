@@ -4,10 +4,10 @@ import numpy as np
 from ..escena import luz
 from ..materiales import baldosas, liso, luminoso, madera, metal_pintado, pared, ruidoso
 from .comunes import LUNA, arbol, auto, cielo, farol, ficha, foco, frente_de_casa, pasto, sol, suelo
-from .piezas import Pieza, texto
+from .piezas import Pieza, hojear, texto
 
 
-def _luces(col, momento, luna=(4, -6, 8), potencia=260):
+def _luces(col, momento, luna=(4, -6, 8), potencia=420):
     """Sol o luna según el momento."""
     if momento == "dia":
         sol(col)
@@ -20,7 +20,7 @@ def _luces(col, momento, luna=(4, -6, 8), potencia=260):
 
 
 def _asfalto():
-    return ruidoso("Asfalto", (.050, .050, .053), .35, 6, .55, .5)
+    return ruidoso("Asfalto", (.060, .060, .063), .22, 26, .62, .5)
 
 
 def calle_barrio(col, momento):
@@ -41,7 +41,8 @@ def calle_barrio(col, momento):
     _luces(col, momento)
     ficha(col, {"calle": dict(lugar=(-.9, -.35, -.14), giro=0, pose="parado"), "vereda": dict(lugar=(-1.0, 2.75, 0), giro=0, pose="parado")},
           dict(desde=(1.0, -6.6, 1.35), hasta=(.6, -5.9, 1.38), mira=(-.2, 2, 1.45), lente=32),
-          dict(desde=(-5.6, -2.6, .55), hasta=(-5.0, -2.4, .60), mira=(3.2, 1.4, .9), lente=38))
+          dict(desde=(-5.6, -2.6, .55), hasta=(-5.0, -2.4, .60), mira=(3.2, 1.4, .9), lente=38),
+          exterior=True, patrullero=(-3.4, .55, 90))
     return cielo(momento)
 
 
@@ -52,9 +53,9 @@ def ruta(col, momento):
     Pieza().caja((0, 38, -.03), (6.6, 104, .06)).crear("Ruta", _asfalto(), col)
     blanca, amarilla = Pieza(), Pieza()
     for s in (-1, 1):
-        blanca.caja((s * 3.05, 38, .003), (.11, 104, .006))
+        blanca.caja((s * 3.05, 38, .0005), (.11, 104, .001))
     for i in range(18):
-        amarilla.caja((0, -11 + i * 5.2, .003), (.12, 2.6, .006))
+        amarilla.caja((0, -11 + i * 5.2, .0005), (.12, 2.6, .001))
     blanca.crear("Linea blanca", liso("Pintura vial", (.42, .41, .37), .7), col)
     amarilla.crear("Linea amarilla", liso("Pintura amarilla", (.45, .30, .05), .7), col)
     pasto(col, "Pasto derecho", 3.7, 16, -7, 34, 16000, .42, (.17, .15, .055))
@@ -73,10 +74,15 @@ def ruta(col, momento):
     for i, (x, y, e) in enumerate(((-12, 20, 1.6), (-10, 32, 1.8), (13, 26, 1.7), (15, 45, 2.0), (-14, 50, 2.1))):
         arbol(col, x, y, e, i, cantidad=2600)
     auto(col, "Auto", 2.9, 3.4, 4, (.28, .27, .24), luces=noche)
-    _luces(col, momento, potencia=420)
+    if noche:                                                # un auto que viene de lejos y se refleja en el asfalto
+        for s in (-1, 1):
+            Pieza().cano((-1.6 + s * .60, 42, .65), (-1.6 + s * .60, 41.95, .65), .11, 20).crear(f"Auto lejano {s}", luminoso("Faros lejanos", (1, .90, .70), 40), col).visible_shadow = False
+            foco(f"Haz lejano {s}", (-1.6 + s * .60, 41.8, .65), (-1.2, 0, .25), 9000, 34, (1, .88, .66), col, .8, .10)
+    _luces(col, momento, potencia=900)
     ficha(col, {"asfalto": dict(lugar=(-.75, 0, 0), giro=0, pose="parado"), "junto_al_auto": dict(lugar=(1.25, 2.3, 0), giro=-8, pose="parado")},
           dict(desde=(-.9, -6.8, 1.15), hasta=(-.7, -6.0, 1.18), mira=(.35, 6, 1.35), lente=32),
-          dict(desde=(-.4, -3.2, .22), hasta=(-.35, -2.4, .24), mira=(.2, 10, .75), lente=30))
+          dict(desde=(-.4, -3.2, .22), hasta=(-.35, -2.4, .24), mira=(.2, 10, .75), lente=30),
+          exterior=True, patrullero=(-1.75, 6.5, 0))
     return cielo(momento)
 
 
@@ -85,15 +91,18 @@ def bosque(col, momento):
     suelo(col, "Tierra", ruidoso("Tierra humeda", (.085, .062, .038), .45, 2.4, .95, .9), -18, 18, -9, 22)
     azar = np.random.default_rng(5)
     n = 0
-    for _ in range(200):
-        x, y = azar.uniform(-11, 11), azar.uniform(-1.5, 17)
-        if abs(x) < 1.7 + .10 * max(0, y) or (y < 1.5 and abs(x) < 2.8):
+    for _ in range(400):
+        x, y = azar.uniform(-10, 10), azar.uniform(-1.5, 19)
+        if (y < 9 and abs(x) < 1.8 + .06 * max(0, y)) or (y < 1.5 and abs(x) < 2.8):
             continue
         cerca = y < 9
-        arbol(col, x, y, azar.uniform(1.25, 1.9), n, (.032, .052, .018), 2600 if cerca else 1100)
+        arbol(col, x, y, azar.uniform(1.25, 1.9), n, (.032, .052, .018), 2600 if cerca else 1500)
         n += 1
-        if n == 24:
+        if n == 42:
             break
+    monte = hojear("Monte", [(x, 20.5 + (i % 3) * .8, z, 1.7) for i, x in enumerate(np.linspace(-15, 15, 19)) for z in (.8, 2.6, 4.4, 5.8)], 26000, (.022, .038, .014), col, .20)
+    monte.visible_shadow = False
+    Pieza().caja((0, 23.5, 3.4), (60, .2, 7.2)).crear("Monte cerrado", ruidoso("Monte cerrado", (.016, .024, .010), .5, 1.5, .95, 0), col)
     pasto(col, "Pasto", -9, 9, -4, 12, 15000, .26, (.060, .080, .026), hueco=(0, .3, 1.7))
     h = np.random.default_rng(2)
     p = Pieza()
@@ -102,19 +111,20 @@ def bosque(col, momento):
         p.caja((x, y, .012), (.075, .045, .004), h.uniform(-25, 25))
     p.crear("Hojas caidas", ruidoso("Hoja seca", (.20, .105, .035), .6, 3, .9, .1), col)
     Pieza().cano((-1.9, 2.4, .17), (1.3, 3.2, .20), .17, 14).crear("Tronco caido", ruidoso("Corteza caida", (.085, .060, .040), .5, 14, .95, .9), col)
-    _luces(col, momento, (3, 9, 9), 900)
+    _luces(col, momento, (3, 9, 9), 1500)
     if momento == "noche":
-        luz("Luna de frente", (-3, -5, 6), (0, 0, 1), 90, 3, LUNA, col)
+        luz("Luna de frente", (-3, -5, 6), (0, 0, 1), 260, 3, LUNA, col)
     ficha(col, {"claro": dict(lugar=(0, .2, 0), giro=0, pose="parado")},
           dict(desde=(.5, -5.6, 1.25), hasta=(.35, -4.9, 1.28), mira=(0, 2, 1.45), lente=32),
-          dict(desde=(-.8, -2.2, .30), hasta=(-.5, -1.7, .32), mira=(.2, 3, .55), lente=34))
+          dict(desde=(-.8, -2.2, .30), hasta=(-.5, -1.7, .32), mira=(.2, 3, .55), lente=34),
+          exterior=True, patrullero=(.2, 8.2, 12))
     return cielo(momento)
 
 
 def parada_colectivo(col, momento):
     """Refugio de colectivo con banco, sobre una avenida."""
     noche = momento == "noche"
-    suelo(col, "Vereda", ruidoso("Cemento alisado", (.20, .19, .175), .25, 3, .8, .4), -14, 14, -1.0, 4.4)
+    suelo(col, "Vereda", ruidoso("Cemento alisado", (.20, .19, .175), .18, 9, .8, .4), -14, 14, -1.0, 4.4)
     suelo(col, "Calle", _asfalto(), -14, 14, -9, -1.15, -.14)
     Pieza().caja((0, -1.08, -.06), (28, .16, .14)).crear("Cordon", ruidoso("Granito", (.17, .17, .165), .3, 12), col, .015)
     Pieza().caja((0, 4.5, 1.5), (28, .2, 3.0)).crear("Paredon", pared("Paredon", (.17, .13, .10), (.29, .26, .21), .9), col)
@@ -137,17 +147,18 @@ def parada_colectivo(col, momento):
         tubo_z = 2.36
         Pieza().cano((-.6, .1, tubo_z), (.6, .1, tubo_z), .018).crear("Tubo", luminoso("Tubo encendido", (.78, .92, 1), 9), col).visible_shadow = False
         luz("Luz tubo", (0, .08, 2.32), (0, .05, 0), 34, 1.0, (.78, .92, 1), col)
-    _luces(col, momento, potencia=150)
+    _luces(col, momento, potencia=260)
     ficha(col, {"banco": dict(lugar=(-.35, -.10, 0), giro=0, pose="sentado", asiento=.44), "parado": dict(lugar=(.95, -.62, 0), giro=-10, pose="parado")},
           dict(desde=(.9, -5.4, 1.25), hasta=(.6, -4.7, 1.28), mira=(0, .3, 1.35), lente=34),
-          dict(desde=(2.6, -2.7, 1.5), hasta=(2.4, -2.4, 1.6), mira=(1.7, -.2, 2.05), lente=48))
+          dict(desde=(2.6, -2.7, 1.5), hasta=(2.4, -2.4, 1.6), mira=(1.7, -.2, 2.05), lente=48),
+          exterior=True, patrullero=(-3.7, -2.3, 90), techos=[(-1.65, 1.65, -.75, 1.0)])
     return cielo(momento)
 
 
 def callejon(col, momento):
     """Pasaje angosto entre paredones, con tachos, escalera y una sola luz."""
     ladrillo = pared("Ladrillo", (.15, .075, .050), (.20, .105, .070), 1.3)
-    suelo(col, "Piso", ruidoso("Cemento mojado", (.070, .070, .072), .45, 1.8, .32, .5), -3, 3, -8, 11)
+    suelo(col, "Piso", ruidoso("Cemento mojado", (.070, .070, .072), .4, 7, .38, .5), -3, 3, -8, 11)
     for s in (-1, 1):
         Pieza().caja((s * 1.75, 1.5, 3), (.3, 19, 6)).crear(f"Paredon {s}", ladrillo, col)
     Pieza().caja((0, 9.2, 2.2), (4, .3, 4.4)).crear("Fondo", pared("Fondo callejon", (.10, .10, .10), (.20, .19, .17), 1.0), col)
@@ -182,14 +193,15 @@ def callejon(col, momento):
         luz("Calle", (.6, -7, 3.6), (0, 1, 1), 230, 2.6, (1, .92, .82), col)
     ficha(col, {"centro": dict(lugar=(0, .6, 0), giro=0, pose="parado"), "fondo": dict(lugar=(-.1, 5.3, 0), giro=0, pose="parado")},
           dict(desde=(.45, -5.4, 1.15), hasta=(.30, -4.6, 1.20), mira=(0, 3, 1.55), lente=32),
-          dict(desde=(-.6, -.9, .35), hasta=(-.4, -.5, .36), mira=(.5, 4, .8), lente=34))
+          dict(desde=(-.6, -.9, .35), hasta=(-.4, -.5, .36), mira=(.5, 4, .8), lente=34),
+          exterior=True, techos=[(-1.7, -.65, 3.4, 5.8)])
     return cielo(momento)
 
 
 def estacion_servicio(col, momento):
     """Estación de servicio de ruta: surtidores, techo iluminado y un auto."""
     noche = momento == "noche"
-    suelo(col, "Playa", ruidoso("Cemento playa", (.17, .165, .155), .3, 1.6, .5, .4), -14, 14, -8, 12)
+    suelo(col, "Playa", ruidoso("Cemento playa", (.17, .165, .155), .2, 9, .5, .4), -14, 14, -8, 12)
     blanco, rojo, hierro = metal_pintado("Chapa blanca", (.44, .43, .39), .4), metal_pintado("Chapa roja", (.36, .045, .030), .4), metal_pintado("Columna", (.24, .24, .23), .5)
     Pieza().caja((0, 2.1, .075), (1.5, 4.0, .15)).crear("Isla", ruidoso("Cemento isla", (.24, .23, .21), .2, 8), col, .02)
     for i, y in enumerate((1.2, 3.1)):
@@ -214,17 +226,18 @@ def estacion_servicio(col, momento):
         for k, (x, y) in enumerate(((-1.8, .6), (1.8, .6), (-1.8, 3.6), (1.8, 3.6))):
             Pieza().caja((x, y, 4.06), (1.1, .42, .02)).crear(f"Tubo {k}", luminoso("Tubo encendido", (.86, .95, 1), 9), col).visible_shadow = False
             luz(f"Luz tubo {k}", (x, y, 4.02), (x, y, 0), 120, .9, (.84, .94, 1), col)
-    _luces(col, momento, potencia=160)
+    _luces(col, momento, potencia=300)
     ficha(col, {"surtidor": dict(lugar=(-1.35, .7, 0), giro=6, pose="parado")},
           dict(desde=(-1.6, -7.2, 1.35), hasta=(-1.4, -6.4, 1.4), mira=(-.1, 2, 1.95), lente=32),
-          dict(desde=(-1.6, -1.2, 1.25), hasta=(-1.4, -.9, 1.28), mira=(0, 1.2, 1.25), lente=46))
+          dict(desde=(-1.6, -1.2, 1.25), hasta=(-1.4, -.9, 1.28), mira=(0, 1.2, 1.25), lente=46),
+          exterior=True, patrullero=(-3.2, 3.0, 0), techos=[(-3.8, 3.8, -1.2, 5.4)])
     return cielo(momento)
 
 
 def cementerio(col, momento):
     """Cementerio de pueblo con cruces, lápidas y cipreses. Las lápidas no llevan nombres."""
     suelo(col, "Tierra", ruidoso("Tierra cementerio", (.13, .105, .070), .35, 1.8, .95, .7), -20, 20, -9, 26)
-    Pieza().caja((0, 6, -.02), (1.7, 32, .06)).crear("Sendero", ruidoso("Grava", (.24, .22, .185), .4, 14, .95, 1), col)
+    Pieza().caja((0, 6, -.02), (1.7, 32, .06)).crear("Sendero", ruidoso("Grava", (.24, .22, .185), .35, 34, .95, 1), col)
     pasto(col, "Pasto derecho", 1.0, 9, -5, 16, 12000, .16, (.085, .105, .038))
     pasto(col, "Pasto izquierdo", -9, -1.0, -5, 16, 12000, .16, (.085, .105, .038), semilla=9)
     marmol, piedra = ruidoso("Marmol", (.36, .35, .32), .2, 3, .5, .1), ruidoso("Piedra", (.20, .195, .18), .4, 5, .9, .5)
@@ -239,17 +252,17 @@ def cementerio(col, momento):
                 p.caja((x, y + .15, .48), (.62, .11, .82)).cano((x, y + .095, .89), (x, y + .205, .89), .31, 24)
     claro.crear("Tumbas claras", marmol, col, .008)
     gris.crear("Tumbas grises", piedra, col, .008)
-    from .piezas import hojear
     for i, (x, y) in enumerate(((-7.2, 5), (7.2, 7), (-7.4, 13), (7.4, 15), (-2.6, 21), (2.8, 22))):
         Pieza().cano((x, y, 0), (x, y, 1.2), .12, 10).crear(f"Cipres {i} tronco", ruidoso("Corteza", (.075, .052, .036), .5, 16), col)
         hojear(f"Cipres {i}", [(x, y, .9 + k * .55, .80 * (1 - k / 13) + .10) for k in range(12)], 5000, (.030, .055, .022), col, .08)
     Pieza().caja((0, 24, 1.2), (40, .3, 2.4)).crear("Muro", pared("Muro cementerio", (.22, .20, .17), (.36, .34, .29), .8), col)
-    _luces(col, momento, (4, 6, 9), 700)
+    _luces(col, momento, (4, 6, 9), 1300)
     if momento == "noche":
-        luz("Luna de frente", (-3, -5, 6), (0, 0, 1), 90, 3, LUNA, col)
+        luz("Luna de frente", (-3, -5, 6), (0, 0, 1), 260, 3, LUNA, col)
     ficha(col, {"sendero": dict(lugar=(0, .2, .01), giro=0, pose="parado")},
           dict(desde=(.4, -5.4, 1.35), hasta=(.25, -4.7, 1.38), mira=(0, 3, 1.35), lente=32),
-          dict(desde=(-.5, -1.6, .75), hasta=(-.7, -1.2, .75), mira=(-2.1, 1.6, .55), lente=42))
+          dict(desde=(-.5, -1.6, .75), hasta=(-.7, -1.2, .75), mira=(-2.1, 1.6, .55), lente=42),
+          exterior=True, patrullero=(0, 9.5, 0))
     return cielo(momento)
 
 

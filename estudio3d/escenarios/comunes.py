@@ -17,16 +17,17 @@ from .piezas import Pieza, hojear
 TIBIA, FRIA, LUNA = (1, .74, .46), (.72, .84, 1), (.42, .58, 1)
 
 
-def ficha(col, marcas, general, detalle=None):
+def ficha(col, marcas, general, detalle=None, **extra):
     """Guarda marcas y cámaras en la colección, así viajan con el archivo del escenario.
 
     marcas: {nombre: dict(lugar=(x, y, z), giro=grados, pose="parado" | "sentado" | "mesa" | "volante", ...)}.
     general y detalle: dict(desde, hasta, mira, lente). Los planos medio y corto salen solos de cada marca.
+    extra: patrullero=(x, y, giro), techos=[(x0, x1, y0, y1), ...] donde no cae lluvia, y exterior=True.
     """
     camaras = {"general": general}
     if detalle:
         camaras["detalle"] = detalle
-    col["ficha"] = json.dumps({"marcas": marcas, "camaras": camaras})
+    col["ficha"] = json.dumps({"marcas": marcas, "camaras": camaras, **extra})
 
 
 def foco(nombre, posicion, destino, potencia, angulo, color, col, blando=.6, tamano=.08):
@@ -51,12 +52,12 @@ def sol(col, fuerza=4.0, inclinacion=52, giro=-38, color=(1, .87, .68)):
 def cielo(momento):
     """Colores de horizonte y altura para exteriores."""
     return {"dia": ((.42, .40, .36, 1), (.10, .20, .38, 1)), "atardecer": ((.52, .27, .16, 1), (.10, .13, .24, 1)),
-            "noche": ((.014, .018, .034, 1), (.004, .006, .014, 1))}[momento]
+            "noche": ((.034, .044, .078, 1), (.007, .010, .024, 1))}[momento]
 
 
 def ambiente(momento):
     """Luz pareja para interiores."""
-    return ((.075, .082, .090, 1),) if momento == "dia" else ((.012, .015, .023, 1),)
+    return ((.075, .082, .090, 1),) if momento == "dia" else ((.030, .037, .055, 1),)
 
 
 # ---------------------------------------------------------------- habitaciones
@@ -293,7 +294,7 @@ def auto(col, nombre, x, y, giro, color, luces=False, patrullero=False):
     mundo = lambda px, py, pz: (x + px * math.cos(g) - py * math.sin(g), y + px * math.sin(g) + py * math.cos(g), pz)      # noqa: E731
     if luces:
         for s in (-1, 1):
-            foco(f"{nombre} haz {s}", mundo(s * .60, -2.20, .64), mundo(s * .75, -9, .10), 420, 44, (1, .88, .66), col, .7, .05)
+            foco(f"{nombre} haz {s}", mundo(s * .60, -2.24, .64), mundo(s * .75, -9, .10), 1500, 52, (1, .88, .66), col, .7, .05)
     if patrullero:
         Pieza((x, y, 0), giro).caja((0, .12, 1.415), (1.05, .26, .03)).crear(f"{nombre} barral", cromo, col, .004)
         for s, tono, nom in ((-1, (.05, .12, 1), "azul"), (1, (1, .03, .02), "roja")):
