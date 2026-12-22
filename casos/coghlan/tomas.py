@@ -114,6 +114,7 @@ def toma_06(t):
     """«Su familia lo buscó más de 40 años.»: el teléfono que no suena, mientras pasan los días."""
     t.escenario("living_dia")
     _sombras(t)
+    _quitar(t, "Sillon")                         # el brazo asomaba abajo a la derecha
     fin = t.fin
     # tres días y tres noches: la ventana se apaga y se enciende el velador
     ritmo = [(1, 1), (12, 1), (22, 0), (32, 0), (42, 1), (50, 1), (60, 0), (fin, 0)]
