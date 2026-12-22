@@ -24,6 +24,24 @@ def configurar_eevee(escena, ancho=1080, alto=1920, muestras=32):
     escena.view_settings.look = "AgX - Medium High Contrast"
 
 
+def poner_cielo(escena, color, alto=None):
+    """Color del ambiente, que también rellena las sombras. Con `alto`, degradé del horizonte hacia arriba."""
+    if escena.world is None:
+        escena.world = bpy.data.worlds.new("Mundo")
+    escena.world.use_nodes = True
+    nodos, unir = escena.world.node_tree.nodes, escena.world.node_tree.links.new
+    fondo = nodos["Background"].inputs[0]
+    fondo.default_value = color
+    if alto:
+        mezcla = nodos.new("ShaderNodeValToRGB")
+        mezcla.color_ramp.elements[0].color, mezcla.color_ramp.elements[1].color = color, alto
+        mezcla.color_ramp.elements[1].position = .45
+        separar = nodos.new("ShaderNodeSeparateXYZ")
+        unir(nodos.new("ShaderNodeTexCoord").outputs["Generated"], separar.inputs[0])
+        unir(separar.outputs["Z"], mezcla.inputs[0])
+        unir(mezcla.outputs[0], fondo)
+
+
 def _apuntar(objeto, destino):
     objeto.rotation_euler = (Vector(destino) - objeto.location).to_track_quat("-Z", "Y").to_euler()
 
@@ -102,4 +120,3 @@ def aligerar(escena, raiz, planos_sin_piernas=()):
                 for cuadro, oculto in ((a - 1, False), (a, True), (b, True), (b + 1, False)):
                     o.hide_render = oculto
                     o.keyframe_insert("hide_render", frame=cuadro)
-    escena.eevee.shadow_pool_size = "128"

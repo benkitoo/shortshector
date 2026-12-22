@@ -1,0 +1,32 @@
+{
+  "nombre": "Claudia",
+  "escala_cabeza": 1.21,
+  "robustez_manos": 0.92,
+  "rostro": {
+    "cuadratura": 2.75,
+    "detalle_rasgos": 0.08,
+    "ancho_mandibula": 0.8,
+    "ancho_nariz": 0.78,
+    "largo_nariz": 0.62,
+    "ancho_boca": 0.8,
+    "grosor_labios": 1.15,
+    "tamano_ojos": 1.2,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 1.22,
+    "grosor_cejas": 0.58,
+    "barba_corta": 0.0,
+    "boca_suave": 1.0,
+    "detalle_orejas": 1.0
+  },
+  "colores": {
+    "piel": [0.5, 0.29, 0.2],
+    "labios": [0.42, 0.16, 0.13],
+    "cabello": [0.03, 0.015, 0.008],
+    "iris": [0.07, 0.045, 0.025]
+  },
+  "cabello": {
+    "estilo": "melena_flequillo",
+    "volumen": 0.7
+  },
+  "ropa": "claudia"
+}

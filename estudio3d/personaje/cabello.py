@@ -1,7 +1,7 @@
 """Peinados. Cada estilo es una función registrada en ESTILOS."""
 import numpy as np
 
-from ..geometria import campana, malla_de_rejilla, ruido, suave
+from ..geometria import campana, malla_de_rejilla, radio_superelipse, ruido, suave
 from .cabeza import Z_MENTON
 
 
@@ -43,7 +43,47 @@ def flequillo(craneo, volumen, mats, col):
     return corto_lateral(craneo, volumen, mats, col, flequillo=.022)
 
 
-ESTILOS = {"corto_lateral": corto_lateral, "flequillo": flequillo}
+def melena(craneo, volumen, mats, col, flequillo=0.0):
+    """Pelo lacio con raya al medio. `volumen` regula el largo: 1 pasa los hombros, -0.3 llega al mentón."""
+    g, n = craneo.rejilla, craneo.normal
+    h = g[..., 2] - Z_MENTON
+    ang = np.degrees(np.minimum(craneo.theta, 2 * np.pi - craneo.theta))[None, :]
+    linea = np.interp(ang, [0, 14, 30, 46, 58, 66, 74, 180], [.224, .220, .206, .186, .150, .100, .060, .040])
+    linea = linea - flequillo * (1 + .10 * np.sin(ang * .9) + .07 * np.sin(ang * 2.1)) * (1 - suave(26, 50, ang))
+    dentro = suave(-.004, .014, h - linea)
+    x, y = g[..., 0], g[..., 1]
+    arriba = suave(.160, .235, h)
+    raya = campana(x, 0, .0045) * arriba * suave(.09, .03, y)
+    s = np.abs(x)
+    surcos = .0022 * ruido(np.stack([y * 130, h * 14 + s * 10, np.sign(x) * 3], axis=-1)) * (1 - raya)
+    alto = .010 + .007 * arriba * suave(0, .030, s)
+    capa = g + n * (dentro * (alto + surcos - .006 * raya) - (1 - dentro) * .005)[..., None]
+    casco = malla_de_rejilla("Cabello", capa, mats["cabello"], col, tapas=(False, True), quitar=dentro <= 0, subdivision=1,
+                             atributos={"hebra": y * .95 + h * .1, "largo": s + h * .3})
+    # cortina que cae por los costados y la nuca, separada del cuello
+    fin = -.060 - .075 * volumen
+    a = np.linspace(np.radians(60), np.radians(300), 110)[None, :]
+    hh = np.linspace(.226, fin, 48)[:, None]
+    pegado = suave(.222, .120, hh)                 # arriba nace por debajo del casco, sin escalón
+    w, _, b = craneo._perfil(np.maximum(hh, .115))
+    de_frente = np.cos(a) > 0
+    r = radio_superelipse(a, np.where(de_frente, .086, b) - .002 + .014 * pegado, w - .002 + .015 * pegado, 2.7)
+    caida = suave(.10, fin, hh)
+    puntas = .010 * np.sin(a * 31) + .006 * np.sin(a * 53 + 1)
+    borde = campana(np.minimum(a - a[0, 0], a[0, -1] - a), 0, .16)
+    r = r * (1 + .030 * caida - .035 * campana(hh, fin, .025)) - .010 * borde * (1 - caida)
+    r = r + .0032 * ruido(np.stack(np.broadcast_arrays(a * 13, hh * 5, a * 0), axis=-1)) + .0018 * np.sin(a * 47 + hh * 9)
+    p = np.stack(np.broadcast_arrays(r * np.sin(a), -r * np.cos(a) + .010 * caida, hh + Z_MENTON + puntas * caida), axis=-1)
+    cortina = malla_de_rejilla("CabelloCaida", p, mats["cabello"], col, False, grosor=.005, subdivision=1,
+                               atributos={"hebra": np.broadcast_to(a * .09, r.shape), "largo": np.broadcast_to(hh, r.shape)})
+    return [casco, cortina]
+
+
+def melena_flequillo(craneo, volumen, mats, col):
+    return melena(craneo, volumen, mats, col, flequillo=.040)
+
+
+ESTILOS = {"melena": melena, "melena_flequillo": melena_flequillo, "corto_lateral": corto_lateral, "flequillo": flequillo}
 
 
 def crear_cabello(craneo, config, mats, col):

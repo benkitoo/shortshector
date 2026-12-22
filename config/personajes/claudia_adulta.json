@@ -1,0 +1,32 @@
+{
+  "nombre": "ClaudiaAdulta",
+  "escala_cabeza": 1.17,
+  "robustez_manos": 0.92,
+  "rostro": {
+    "cuadratura": 2.9,
+    "detalle_rasgos": 0.32,
+    "ancho_mandibula": 0.84,
+    "ancho_nariz": 0.82,
+    "largo_nariz": 0.8,
+    "ancho_boca": 0.88,
+    "grosor_labios": 1.15,
+    "tamano_ojos": 1.07,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 1.08,
+    "grosor_cejas": 0.62,
+    "barba_corta": 0.0,
+    "boca_suave": 1.0,
+    "detalle_orejas": 1.0
+  },
+  "colores": {
+    "piel": [0.5, 0.29, 0.2],
+    "labios": [0.42, 0.16, 0.13],
+    "cabello": [0.03, 0.015, 0.008],
+    "iris": [0.07, 0.045, 0.025]
+  },
+  "cabello": {
+    "estilo": "melena",
+    "volumen": -0.35
+  },
+  "ropa": "claudia_adulta"
+}

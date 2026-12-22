@@ -1,10 +1,12 @@
 """Piezas simples para armar escenarios: cajas, caños y formas torneadas."""
 import math
 
+import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
 from ..geometria import crear_malla
+from ..materiales import imagen_impresa, ruidoso
 
 
 class Pieza:
@@ -51,3 +53,53 @@ class Pieza:
             m = o.modifiers.new("Bisel", "BEVEL")
             m.width, m.segments, m.limit_method, m.harden_normals = bisel, 2, "ANGLE", True
         return o
+
+
+def hojear(nombre, copas, cantidad, color, coleccion, hoja=.075):
+    """Follaje hecho de hojas sueltas. `copas` son esferas (x, y, z, radio)."""
+    rng = np.random.default_rng(len(nombre) + cantidad)
+    c = np.array(copas)[rng.integers(0, len(copas), cantidad)]
+    d = rng.normal(size=(cantidad, 3))
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    centro = c[:, :3] + d * c[:, 3:] * rng.uniform(.55, 1.08, (cantidad, 1))
+    u = rng.normal(size=(cantidad, 3))
+    u /= np.linalg.norm(u, axis=1)[:, None]
+    v = np.cross(u, d + .4 * rng.normal(size=(cantidad, 3)))
+    v /= np.linalg.norm(v, axis=1)[:, None]
+    u, v = u * hoja, v * hoja * .45
+    puntos = np.stack([centro - u, centro - v, centro + u, centro + v], axis=1).reshape(-1, 3)
+    return crear_malla(nombre, puntos.tolist(), np.arange(cantidad * 4).reshape(-1, 4).tolist(),
+                       ruidoso(f"Hojas {nombre}", color, .7, 3, .55, 0), coleccion)
+
+
+def texto(nombre, contenido, posicion, alto, material, coleccion, grosor=.002, acostado=False, giro=0.0):
+    """Texto como malla. Parado mira hacia -Y; acostado, hacia arriba."""
+    curva = bpy.data.curves.new(nombre, "FONT")
+    curva.body, curva.size, curva.extrude = contenido, alto, grosor
+    curva.align_x, curva.align_y, curva.resolution_u = "CENTER", "CENTER", 3
+    temporal = bpy.data.objects.new("temporal", curva)
+    coleccion.objects.link(temporal)
+    malla = bpy.data.meshes.new_from_object(temporal.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(temporal)
+    bpy.data.curves.remove(curva)
+    malla.name = nombre
+    malla.materials.clear()
+    malla.materials.append(material)
+    o = bpy.data.objects.new(nombre, malla)
+    o.location = posicion
+    o.rotation_euler = (0 if acostado else math.pi / 2, 0, math.radians(giro))
+    coleccion.objects.link(o)
+    return o
+
+
+def foto(nombre, ruta, posicion, ancho, alto, coleccion, giro=0.0):
+    """Foto impresa, acostada sobre una mesa."""
+    malla = bpy.data.meshes.new(nombre)
+    a, b = ancho / 2, alto / 2
+    malla.from_pydata([(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0)], [], [(0, 1, 2, 3)])
+    malla.uv_layers.new(name="UVMap").data.foreach_set("uv", (0, 0, 1, 0, 1, 1, 0, 1))
+    malla.materials.append(imagen_impresa(nombre, ruta))
+    o = bpy.data.objects.new(nombre, malla)
+    o.location, o.rotation_euler = posicion, (0, 0, math.radians(giro))
+    coleccion.objects.link(o)
+    return o

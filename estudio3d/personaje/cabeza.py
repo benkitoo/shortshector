@@ -75,7 +75,8 @@ class Craneo:
         d = d + .0045 * (.5 + .5 * fino) * campana(h, OJO - .031, .017) * campana(s, .046, .017)
         d = d - .0035 * fino * campana(h, BOCA + .012, .022) * campana(s, .050, .014)
         d = d + .0075 * campana(h, .014, .014) * campana(s, 0, .023)
-        d = d - .0040 * campana(h, BOCA - .017, .007) * campana(s, 0, .024)
+        suavidad = r.get("boca_suave", 0.0)      # 0 = labios marcados; 1 = boca joven, sin cortes duros
+        d = d - .0040 * (1 - .55 * suavidad) * campana(h, BOCA - .017, .007) * campana(s, 0, .024)
         # nariz: puente, punta, aletas y orificios
         an, punta = r["ancho_nariz"], NARIZ + .0085
         alto = interpolar(h, [0, NARIZ - .004, NARIZ + .003, punta, punta + .010, OJO - .004, OJO + .014, CEJA + .012, .3],
@@ -90,10 +91,16 @@ class Craneo:
         dentro = 1 - suave(ab * .55, ab * 1.06, s)
         d = d + .0045 * campana(h, BOCA, .017) * campana(s, 0, .030)
         centro = BOCA + .0012 * campana(s, 0, .006) - .0008 * suave(.01, ab, s)
-        d = d + .0044 * gl * dentro * campana(h, centro + .0046, .0037 * gl)
-        d = d + .0056 * gl * dentro * campana(h, centro - .0056, .0048 * gl)
-        d = d - .0042 * (1 - suave(ab * .9, ab * 1.15, s)) * campana(h, centro, .0014)
-        d = d - .0018 * campana(h, BOCA - .0005, .005) * campana(s, ab * 1.08, .0045)
+        d = d + (1 - suavidad) * .0044 * gl * dentro * campana(h, centro + .0046, .0037 * gl)
+        d = d + (1 - suavidad) * .0056 * gl * dentro * campana(h, centro - .0056, .0048 * gl)
+        d = d - (1 - .5 * suavidad) * .0042 * (1 - suave(ab * .9, ab * 1.15, s)) * campana(h, centro, .0014)
+        d = d - (1 - .6 * suavidad) * .0018 * campana(h, BOCA - .0005, .005) * campana(s, ab * 1.08, .0045)
+        if suavidad:
+            # el volumen se apaga hacia las comisuras y el labio de arriba acompaña a la nariz
+            fuga = np.clip(1 - (s / (ab * 1.10)) ** 2, 0, 1) ** .8
+            arco = .0042 - .0010 * campana(s, 0, .0030) + .0006 * campana(s, .0055, .0040)
+            d = d + suavidad * gl * fuga * (.0021 * campana(h, centro + arco, .0040) + .0031 * campana(h, centro - .0052, .0050))
+            d = d + suavidad * .0030 * campana(h, BOCA + .015, .0095) * campana(s, 0, .021)
         # surco entre nariz y labio, y pliegue de la mejilla
         d = d - .0014 * fino * campana(s, 0, .0032) * campana(h, BOCA + .017, .008)
         linea = .0195 + (NARIZ + .006 - h) * .42
@@ -146,6 +153,9 @@ class Craneo:
         forma = np.sqrt(np.clip(1 - (s / (ab * 1.03)) ** 2, 0, 1))
         arriba = (.0082 - .0014 * campana(s, 0, .0035)) * gl * forma
         abajo = .0100 * gl * forma
+        suavidad = self.r.get("boca_suave", 0.0)
+        arriba = arriba * (1 - .20 * suavidad)
+        abajo = abajo * (1 - .12 * suavidad)
         labios = np.where(h > BOCA, 1 - suave(arriba * .75, arriba + .0012, h - BOCA),
                           1 - suave(abajo * .75, abajo + .0012, BOCA - h)) * (s < ab * 1.05) * frente
         borde = np.interp(s, [0, .030, .045, .062, .080], [.040, .044, .060, .088, .105])
@@ -249,10 +259,25 @@ def vertices_del_rostro(rostro, gesto):
     return {n: vertices_de(p[0], _tapas(n)) for n, p in piezas_del_rostro(Craneo(rostro, gesto)).items()}
 
 
-def crear_orejas(mats, col):
+def _pliegues_oreja(atras, arriba, rho):
+    """Relieve de la oreja: reborde, antihélix, hueco central, trago y lóbulo. Devuelve (relieve, sombra)."""
+    dist = lambda a, b, ka=1.0, kb=1.0: np.hypot((atras - a) * ka, (arriba - b) * kb)
+    reborde = suave(-.80, -.35, arriba) * (1 - .8 * campana(dist(-.95, -.25), 0, .40))
+    hueco = 1 - suave(.24, .50, dist(-.16, -.10, 1, .85))
+    d = .0034 * campana(rho, .90, .085) * reborde
+    d = d - .0026 * campana(rho, .71, .075) * reborde * suave(-.45, .05, atras)
+    d = d + .0030 * campana(dist(-.16, -.10, 1, .85), .60, .085) * suave(-.30, .05, atras)
+    d = d - .0085 * hueco
+    d = d + .0052 * campana(dist(-.74, -.14, 1, .75), 0, .17)
+    d = d + .0022 * campana(dist(.05, -.84), 0, .24)
+    return d, np.clip(.55 * hueco + .30 * campana(rho, .71, .07) * reborde, 0, 1)
+
+
+def crear_orejas(mats, col, detalle=0.0):
     objetos = []
-    u = angulos(28)[None, :]
-    t = np.linspace(0, 1, 13)[:, None]          # 0 = borde trasero, 1 = centro de la cara externa
+    fina = detalle > 0
+    u = angulos(64 if fina else 28)[None, :]
+    t = np.linspace(0, 1, 40 if fina else 13)[:, None]          # 0 = borde trasero, 1 = centro de la cara externa
     # contorno en el plano (adelante/atrás, vertical), más ancho arriba
     alto = np.sin(u)
     p = np.cos(u) * (.0165 + .0035 * alto) + .002 * alto
@@ -260,16 +285,24 @@ def crear_orejas(mats, col):
     escala = np.interp(t, [0, .25, .4, .55, .75, 1], [.55, 1.0, .97, .80, .52, .02])
     fuera = np.interp(t, [0, .25, .4, .55, .75, 1], [-.010, .001, .0045, .0010, -.0035, -.0050])
     fuera = fuera + .0035 * campana(escala, .55, .12) * suave(-.2, .7, -np.cos(u))
+    if fina:
+        relieve, sombra = _pliegues_oreja(np.cos(u) * escala, np.sin(u) * escala, escala)
+        cara = suave(.20, .30, t)               # solo la cara externa
+        fuera = np.interp(t, [0, .25, .4, 1], [-.010, .001, .0030, .0010]) + detalle * relieve * cara
+        p, q = p * .94, q * .94
     y = p * escala
-    z = q * escala - .004 * campana(t, 1, .5)
-    abre = .38                                  # separación de la oreja respecto de la cabeza
+    z = q * escala - .004 * campana(t, 1, .5) * (not fina)
+    abre = .30 if fina else .38                                  # separación de la oreja respecto de la cabeza
     x = fuera * np.cos(abre) + (y + .016) * np.sin(abre)
     y2 = (y + .016) * np.cos(abre) - fuera * np.sin(abre)
     rej = np.stack(np.broadcast_arrays(x + .0785, y2 + .004, z + Z_MENTON + .112 + y2 * .12), axis=-1)
     rubor = np.broadcast_to(np.where(t > .5, .75, .45), rej.shape[:2])
+    atributos = {"rubor": rubor}
+    if fina:
+        atributos = {"rubor": .45 + .35 * sombra * cara, "oscuro": .22 * sombra * cara}
     for lado, g in (("L", rej), ("R", espejo(rej))):
         objetos.append(malla_de_rejilla(f"Oreja.{lado}", g, mats["piel"], col, tapas=(False, True),
-                                        atributos={"rubor": rubor}, subdivision=1))
+                                        atributos=atributos, subdivision=1))
     return objetos
 
 
@@ -289,5 +322,5 @@ def crear_cabeza(craneo, mats, col):
     """Crea la cabeza. Devuelve {nombre: objeto}."""
     rostro = {n: malla_de_rejilla(n, rejilla, mats[mat], col, cerrada, _tapas(n), atributos=atr, subdivision=1)
               for n, (rejilla, mat, atr, cerrada) in piezas_del_rostro(craneo).items()}
-    fijos = [*crear_orejas(mats, col), *crear_cuello(mats, col)]
+    fijos = [*crear_orejas(mats, col, craneo.r.get("detalle_orejas", 0.0)), *crear_cuello(mats, col)]
     return rostro | {o.name: o for o in fijos}

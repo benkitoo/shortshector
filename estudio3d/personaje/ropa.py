@@ -230,7 +230,35 @@ def botas(ficha, col):
     return objetos
 
 
-PRENDAS = {"camiseta": camiseta, "campera": campera, "jean": jean, "botas": botas}
+def pulover(ficha, col):
+    """Pulóver cerrado, con puños, cintura y cuello elastizados."""
+    mat = _material("Pulover", ficha, "algodon")
+    th = np.linspace(0, 2 * np.pi, 64, endpoint=False)[None, :]
+    z = np.linspace(.885, 1.494, 56)[:, None]
+    cuerpo = torso(z, th, .010 + .005 * campana(z, .94, .035), 2.8)
+    cuerpo = arrugas(cuerpo, .002 + .008 * campana(z, .97, .06) + .003 * campana(z, 1.33, .05) * np.ones_like(th), True, (8, 8, 15), 11)
+    cuerpo[..., 2] -= .020 * suave(1.42, 1.50, cuerpo[..., 2]) * suave(0, 1, np.cos(th))
+    objetos = [malla_de_rejilla("PuloverCuerpo", cuerpo, mat, col, grosor=.003, subdivision=1)]
+    cintura = torso(np.linspace(.868, .905, 6)[:, None], th, .0125, 2.8)
+    objetos.append(malla_de_rejilla("PuloverCintura", cintura, mat, col, grosor=.004, subdivision=1))
+    cuello = np.concatenate([cuerpo[-1], cuerpo[-1][:1]])
+    fuera = cuello - np.array([0, .03, 0])
+    fuera[:, 2] = 0
+    fuera /= np.linalg.norm(fuera, axis=1, keepdims=True)
+    objetos.append(malla_de_rejilla("PuloverCuello", _tira(cuello, fuera, .024, .004), mat, col, False, subdivision=1))
+    manga = tubo([(x, y, zz, ra + .002, rb + .002, n) for x, y, zz, ra, rb, n in BRAZO], 32, 64)
+    zz = manga[..., 2]
+    fuerza = .002 + .008 * campana(zz, 1.165, .07) + .007 * campana(zz, .985, .05)
+    manga = redondear_extremo(arrugas(manga, fuerza * suave(.935, .965, zz), True, (8, 8, 19), 5), .035, final=False)
+    puno = tubo([(.2765, -.014, .965, .0420, .0390, 2.4), (.279, -.017, .945, .0410, .0375, 2.4),
+                 (.2815, -.0195, .912, .0385, .0355, 2.4)], 32, 8)
+    for lado, f in (("L", lambda q: q), ("R", espejo)):
+        objetos.append(malla_de_rejilla(f"PuloverManga.{lado}", f(manga), mat, col, tapas=(True, False), subdivision=1))
+        objetos.append(malla_de_rejilla(f"PuloverPuno.{lado}", f(puno), mat, col, grosor=.003, subdivision=1))
+    return objetos
+
+
+PRENDAS = {"pulover": pulover, "camiseta": camiseta, "campera": campera, "jean": jean, "botas": botas}
 
 
 def vestir(conjunto, col, nombre):

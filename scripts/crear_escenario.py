@@ -12,7 +12,7 @@ import bpy
 PROYECTO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROYECTO))
 
-from estudio3d.escena import configurar_eevee, escena_vacia  # noqa: E402
+from estudio3d.escena import configurar_eevee, escena_vacia, poner_cielo  # noqa: E402
 from estudio3d.escenarios import ESCENARIOS  # noqa: E402
 
 
@@ -24,7 +24,10 @@ def main():
     configurar_eevee(escena)
     col = bpy.data.collections.new(op.escenario)
     escena.collection.children.link(col)
-    ESCENARIOS[op.escenario](col)
+    cielo = ESCENARIOS[op.escenario](col)
+    if cielo:                               # uno o dos colores; queda anotado para quien use el escenario
+        poner_cielo(escena, *cielo)
+        col["cielo"] = [c for color in cielo for c in color]
     destino = PROYECTO / f"biblioteca/escenarios/{op.escenario}.blend"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(destino), compress=True)

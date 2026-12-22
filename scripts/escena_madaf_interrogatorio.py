@@ -14,12 +14,13 @@ import time
 from pathlib import Path
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 PROYECTO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROYECTO))
 
 from estudio3d.animacion import marcar_hueso, parpadear, transicion  # noqa: E402
+from estudio3d.poses import apoyar_mano, pose, sentar  # noqa: E402
 from estudio3d.escena import aligerar, camara, configurar_eevee  # noqa: E402
 
 DURACION = 180
@@ -41,51 +42,10 @@ def quitar_estudio(escena):
     escena.world.node_tree.nodes["Background"].inputs[0].default_value = (.010, .013, .017, 1)
 
 
-def apoyar_mano(rig, lado, cuadro, muneca, hacia, de_canto=.45):
-    """Lleva la muñeca a un punto, con la palma hacia abajo y los dedos apuntando a `hacia`."""
-    signo = 1 if lado == ".L" else -1
-    h = rig.pose.bones["mano_ik" + lado]
-    reposo = h.bone.matrix_local
-    dedos = Vector(hacia).normalized()
-    palma = (Vector((-signo * de_canto, 0, -1))).normalized()
-    # en reposo los dedos apuntan al piso y la palma mira al cuerpo
-    antes, antes_palma = (h.bone.tail_local - h.bone.head_local).normalized(), Vector((-signo, 0, 0))
-    giro = _base(dedos, palma) @ _base(antes, antes_palma).transposed()
-    h.matrix = Matrix.Translation(muneca) @ (giro @ reposo.to_3x3()).to_4x4()
-    h.keyframe_insert("location", frame=cuadro)
-    h.keyframe_insert("rotation_euler", frame=cuadro)
-
-
-def _base(a, b):
-    b = (b - a * a.dot(b)).normalized()
-    return Matrix((a, b, a.cross(b))).transposed()
-
-
-def pose(rig, hueso, *claves):
-    for cuadro, giro in claves:
-        marcar_hueso(rig, hueso, cuadro, giro=giro)
-
-
-def sentar(raiz, rig):
-    """Pose base: sentado a la mesa, algo encorvado, con las manos apoyadas."""
-    marcar_hueso(rig, "pelvis", 1, giro=(3, 0, 0), mundo=(0, .37, -.385))
-    raiz["ik_brazo_L"] = raiz["ik_brazo_R"] = 1.0
-    raiz.update_tag()
-    for s, m in ((".L", 1), (".R", -1)):
-        marcar_hueso(rig, "pie_ik" + s, 1, mundo=(.02 * m, -.02, 0))
-        rig.pose.bones["antebrazo" + s].rotation_mode = "YXZ"
-        marcar_hueso(rig, "antebrazo" + s, 1, giro=(0, 40 * m, 0))   # reparte el giro de la palma
-        marcar_hueso(rig, "codo_polo" + s, 1, mundo=(.25 * m, .30, -.40))
-        for i, dedo in enumerate(("indice", "medio", "anular", "menique")):
-            for f, g in ((1, -5 - 2 * i), (2, -13), (3, -8)):
-                marcar_hueso(rig, f"{dedo}{f}{s}", 1, giro=(g, 0, 0))
-    bpy.context.view_layer.update()
-    apoyar_mano(rig, ".L", 1, (.118, .055, .802), (-.75, -1, -.02))
-    apoyar_mano(rig, ".R", 1, (-.112, .035, .807), (.62, -1, -.02))
-
-
 def actuar(raiz, rig):
     sentar(raiz, rig)
+    apoyar_mano(rig, ".L", 1, (.118, .055, .802), (-.75, -1, -.02))
+    apoyar_mano(rig, ".R", 1, (-.112, .035, .807), (.62, -1, -.02))
     # general: cabizbajo y quieto, respira
     pose(rig, "columna1", (1, (5, 0, 0)))
     pose(rig, "columna2", (1, (6, 0, 0)), (28, (4.6, 0, 0)), (58, (6.2, 0, 0)), (88, (4.8, 0, 0)), (120, (6, 0, 0)), (150, (4.4, 0, 0)), (180, (5.6, 0, 0)))

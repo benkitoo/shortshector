@@ -207,9 +207,9 @@ def metal_pintado(nombre, color, gasto=.5):
     return n.mat
 
 
-def madera(nombre, color):
+def madera(nombre, color, vertical=False):
     n = _Nodos(nombre)
-    veta = n.ruido(n.reposo((3, 40, 40)), 1.4, 6)
+    veta = n.ruido(n.reposo((40, 40, 3) if vertical else (3, 40, 40)), 1.4, 6)
     c = n.mezclar(n.rango(veta, .3, .7), rgba(color, .55), rgba(color, 1.35))
     c = n.mezclar(n.rango(n.ruido(n.reposo(), 9, 7), .55, .75, 0, .6), c, rgba(color, .3))
     n.principal(Base_Color=c, Roughness=n.rango(veta, .3, .7, .38, .6), Normal=n.relieve(veta, .15, .001))
@@ -219,4 +219,42 @@ def madera(nombre, color):
 def luminoso(nombre, color, fuerza):
     n = _Nodos(nombre)
     n.principal(Base_Color=rgba(color), Emission_Color=rgba(color), Emission_Strength=fuerza)
+    return n.mat
+
+
+def imagen_impresa(nombre, ruta):
+    n = _Nodos(nombre)
+    im = bpy.data.images.load(str(ruta), check_existing=True)
+    im.pack()
+    n.principal(Base_Color=n.nodo("ShaderNodeTexImage", image=im).outputs[0], Roughness=.32)
+    return n.mat
+
+
+def ruidoso(nombre, color, contraste=.35, escala=8, rugosidad=.85, relieve=.4):
+    """Superficie simple con variación: cemento, revoque, tierra, corteza u hojas."""
+    n = _Nodos(nombre)
+    p = n.reposo()
+    c = n.mezclar(n.rango(n.ruido(p, escala, 7), .3, .7), rgba(color, 1 - contraste), rgba(color, 1 + contraste))
+    c = n.mezclar(n.rango(n.ruido(p, escala * .22, 6), .50, .75, 0, .45), c, rgba(color, .35))
+    n.principal(Base_Color=c, Roughness=rugosidad, Normal=n.relieve(n.ruido(p, escala * 6, 6), relieve, .004))
+    return n.mat
+
+
+def franjas(nombre, uno, otro, ancho=.18):
+    """Franjas verticales a lo largo de X, para toldos y cortinas."""
+    n = _Nodos(nombre)
+    x = n.nodo("ShaderNodeSeparateXYZ", {"Vector": n.reposo()}).outputs[0]
+    par = n.cuenta("GREATER_THAN", n.cuenta("PINGPONG", x, ancho), ancho / 2)
+    c = n.mezclar(par, rgba(uno), rgba(otro))
+    n.principal(Base_Color=n.mezclar(n.rango(n.ruido(n.reposo(), 5, 6), .45, .8, 0, .5), c, (.05, .045, .04, 1)), Roughness=.85)
+    return n.mat
+
+
+def vidrio_calido(nombre, color, fuerza):
+    """Vidriera vista desde afuera: brillo cálido, más fuerte arriba."""
+    n = _Nodos(nombre)
+    z = n.nodo("ShaderNodeSeparateXYZ", {"Vector": n.reposo()}).outputs[2]
+    luz = n.cuenta("MULTIPLY", n.rango(z, .6, 2.3, .25, 1), n.rango(n.ruido(n.reposo((3, 3, .8)), 1.5, 3), .3, .7, .6, 1))
+    n.principal(Base_Color=(.01, .01, .012, 1), Roughness=.08, Emission_Color=rgba(color),
+                Emission_Strength=n.cuenta("MULTIPLY", luz, fuerza))
     return n.mat

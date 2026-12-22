@@ -107,6 +107,7 @@ REGLAS = [("Cabeza", rigido("cabeza")), ("Cabello", rigido("cabeza")), ("Ceja", 
           ("Dientes", rigido("cabeza")), ("Oreja", rigido("cabeza")), ("Parpado", rigido("cabeza")),
           ("Pestanas", rigido("cabeza")), ("Ojo", rigido("ojo*")), ("Cuello", cuello),
           ("CamperaManga", manga), ("CamperaPuno", rigido("antebrazo*")), ("Campera", torso), ("Camiseta", torso),
+          ("PuloverManga", manga), ("PuloverPuno", rigido("antebrazo*")), ("Pulover", torso),
           ("Bolsillo", torso), ("Boton", torso), ("Cierre", torso), ("JeanCadera", torso), ("Jean", pierna),
           ("Bota", bota), ("Cordon", bota), ("Mano", mano),
           *((f"Una{i + 1}", rigido(h)) for i, h in enumerate(UNAS))]

@@ -3,3 +3,5 @@ __pycache__/
 *.blend1
 *.blend2
 salida/videos/cuadros/
+salida/videos/*/cuadros/
+salida/videos/*/parcial_*
