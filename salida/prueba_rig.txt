@@ -1,0 +1,91 @@
+Read blend: "biblioteca/personajes/hombre_base.blend"
+Read blend: "biblioteca/personajes/hombre_base_rig.blend"
+BIEN  El modelo en reposo es igual al original (diferencia máxima 0.007 mm)
+BIEN  Los materiales son los mismos
+BIEN  Todos los vértices tienen pesos completos 
+BIEN  cuello         Y  -35 grados: Cabeza se mueve 8.9 cm, JeanCadera 0.00 cm, estiramiento 1.39x
+BIEN  cuello         Y  +35 grados: Cabeza se mueve 8.9 cm, JeanCadera 0.00 cm, estiramiento 1.39x
+BIEN  cabeza         Y  -50 grados: Cabello se mueve 11.0 cm, CamperaCuello 0.00 cm, estiramiento 1.79x
+BIEN  cabeza         Y  +50 grados: Cabello se mueve 11.0 cm, CamperaCuello 0.00 cm, estiramiento 1.79x
+BIEN  cabeza         X  -25 grados: Cabeza se mueve 11.9 cm, CamperaCuello 0.00 cm, estiramiento 1.65x
+BIEN  cabeza         X  +25 grados: Cabeza se mueve 11.9 cm, CamperaCuello 0.00 cm, estiramiento 1.54x
+BIEN  cabeza         Z  -20 grados: Cabeza se mueve 9.4 cm, CamperaCuello 0.00 cm, estiramiento 1.50x
+BIEN  cabeza         Z  +20 grados: Cabeza se mueve 9.4 cm, CamperaCuello 0.00 cm, estiramiento 1.50x
+BIEN  columna2       X  -15 grados: CamperaCuerpo se mueve 9.5 cm, JeanPierna.L 0.00 cm, estiramiento 1.47x
+BIEN  columna2       X  +25 grados: CamperaCuerpo se mueve 15.7 cm, JeanPierna.L 0.00 cm, estiramiento 1.68x
+BIEN  columna1       Y  -20 grados: CamperaCuerpo se mueve 7.4 cm, JeanPierna.L 0.00 cm, estiramiento 1.42x
+BIEN  columna1       Y  +20 grados: CamperaCuerpo se mueve 7.4 cm, JeanPierna.L 0.00 cm, estiramiento 1.42x
+BIEN  clavicula.L    Z  -15 grados: CamperaManga.L se mueve 15.0 cm, Cabeza 0.00 cm, estiramiento 1.20x
+BIEN  clavicula.L    Z  +15 grados: CamperaManga.L se mueve 15.0 cm, Cabeza 0.00 cm, estiramiento 1.33x
+BIEN  clavicula.R    Z  -15 grados: CamperaManga.R se mueve 15.0 cm, Cabeza 0.00 cm, estiramiento 1.21x
+BIEN  clavicula.R    Z  +15 grados: CamperaManga.R se mueve 15.0 cm, Cabeza 0.00 cm, estiramiento 1.32x
+BIEN  brazo.L        Z  -10 grados: CamperaManga.L se mueve 8.4 cm, Cabeza 0.00 cm, estiramiento 1.15x
+BIEN  brazo.L        Z  +80 grados: CamperaManga.L se mueve 62.1 cm, Cabeza 0.00 cm, estiramiento 1.90x
+BIEN  brazo.R        Z  -10 grados: CamperaManga.R se mueve 8.4 cm, Cabeza 0.00 cm, estiramiento 1.15x
+BIEN  brazo.R        Z  +80 grados: CamperaManga.R se mueve 62.1 cm, Cabeza 0.00 cm, estiramiento 1.90x
+BIEN  brazo.L        X  -40 grados: CamperaManga.L se mueve 33.1 cm, Cabeza 0.00 cm, estiramiento 1.60x
+BIEN  brazo.L        X  +90 grados: CamperaManga.L se mueve 68.3 cm, Cabeza 0.00 cm, estiramiento 2.43x
+BIEN  brazo.R        X  -40 grados: CamperaManga.R se mueve 33.1 cm, Cabeza 0.00 cm, estiramiento 1.60x
+BIEN  brazo.R        X  +90 grados: CamperaManga.R se mueve 68.3 cm, Cabeza 0.00 cm, estiramiento 2.43x
+BIEN  antebrazo.L    X +115 grados: CamperaPuno.L se mueve 45.0 cm, CamperaCuerpo 0.00 cm, estiramiento 2.12x
+BIEN  antebrazo.R    X +115 grados: CamperaPuno.R se mueve 45.0 cm, CamperaCuerpo 0.00 cm, estiramiento 2.12x
+BIEN  mano.L         X  -50 grados: Mano.L se mueve 14.2 cm, CamperaManga.L 0.00 cm, estiramiento 1.93x
+BIEN  mano.L         X  +50 grados: Mano.L se mueve 14.2 cm, CamperaManga.L 0.00 cm, estiramiento 1.91x
+BIEN  mano.R         X  -50 grados: Mano.R se mueve 14.2 cm, CamperaManga.R 0.00 cm, estiramiento 1.91x
+BIEN  mano.R         X  +50 grados: Mano.R se mueve 14.2 cm, CamperaManga.R 0.00 cm, estiramiento 1.86x
+BIEN  indice1.L      X  -70 grados: Mano.L se mueve 9.1 cm, CamperaPuno.L 0.00 cm, estiramiento 2.44x
+BIEN  indice1.L      X  +10 grados: Mano.L se mueve 1.4 cm, CamperaPuno.L 0.00 cm, estiramiento 1.12x
+BIEN  indice1.R      X  -70 grados: Mano.R se mueve 9.1 cm, CamperaPuno.R 0.00 cm, estiramiento 2.50x
+BIEN  indice1.R      X  +10 grados: Mano.R se mueve 1.4 cm, CamperaPuno.R 0.00 cm, estiramiento 1.13x
+BIEN  pulgar1.L      X  -25 grados: Mano.L se mueve 4.0 cm, CamperaPuno.L 0.00 cm, estiramiento 2.33x
+BIEN  pulgar1.L      X  +25 grados: Mano.L se mueve 4.0 cm, CamperaPuno.L 0.00 cm, estiramiento 1.77x
+BIEN  pulgar1.R      X  -25 grados: Mano.R se mueve 4.0 cm, CamperaPuno.R 0.00 cm, estiramiento 2.17x
+BIEN  pulgar1.R      X  +25 grados: Mano.R se mueve 4.0 cm, CamperaPuno.R 0.00 cm, estiramiento 1.72x
+BIEN  muslo.L        X  -30 grados: JeanPierna.L se mueve 42.4 cm, CamperaCuello 0.00 cm, estiramiento 1.64x
+BIEN  muslo.L        X  +80 grados: JeanPierna.L se mueve 105.4 cm, CamperaCuello 0.00 cm, estiramiento 2.46x
+BIEN  muslo.R        X  -30 grados: JeanPierna.R se mueve 42.4 cm, CamperaCuello 0.00 cm, estiramiento 1.64x
+BIEN  muslo.R        X  +80 grados: JeanPierna.R se mueve 105.4 cm, CamperaCuello 0.00 cm, estiramiento 2.48x
+BIEN  pantorrilla.L  X -110 grados: BotaEmpeine.L se mueve 83.8 cm, CamperaCuerpo 0.00 cm, estiramiento 2.16x
+BIEN  pantorrilla.R  X -110 grados: BotaEmpeine.R se mueve 83.8 cm, CamperaCuerpo 0.00 cm, estiramiento 2.16x
+BIEN  pie.L          X  -30 grados: BotaEmpeine.L se mueve 11.7 cm, CamperaCuerpo 0.00 cm, estiramiento 2.05x
+BIEN  pie.L          X  +30 grados: BotaEmpeine.L se mueve 11.7 cm, CamperaCuerpo 0.00 cm, estiramiento 1.57x
+BIEN  pie.R          X  -30 grados: BotaEmpeine.R se mueve 11.7 cm, CamperaCuerpo 0.00 cm, estiramiento 2.05x
+BIEN  pie.R          X  +30 grados: BotaEmpeine.R se mueve 11.7 cm, CamperaCuerpo 0.00 cm, estiramiento 1.57x
+BIEN  puntera.L      X  -30 grados: BotaSuela.L se mueve 5.1 cm, JeanPierna.L 0.00 cm, estiramiento 1.74x
+BIEN  puntera.L      X  +30 grados: BotaSuela.L se mueve 5.1 cm, JeanPierna.L 0.00 cm, estiramiento 1.52x
+BIEN  puntera.R      X  -30 grados: BotaSuela.R se mueve 5.1 cm, JeanPierna.R 0.00 cm, estiramiento 1.74x
+BIEN  puntera.R      X  +30 grados: BotaSuela.R se mueve 5.1 cm, JeanPierna.R 0.00 cm, estiramiento 1.52x
+BIEN  Al soltar los huesos vuelve a la pose original
+BIEN  IK pierna L: activarlo mueve 0.01 mm, llega con 0.06 mm de error
+BIEN  IK pierna R: activarlo mueve 0.01 mm, llega con 0.06 mm de error
+BIEN  IK brazo L: activarlo mueve 0.01 mm, llega con 0.03 mm de error
+BIEN  IK brazo R: activarlo mueve 0.01 mm, llega con 0.03 mm de error
+BIEN  Control ceja_int.L     (ceja_int): mueve 10.9 mm de su lado y 0.01 mm del otro
+BIEN  Control ceja_int.R     (ceja_int): mueve 10.9 mm de su lado y 0.01 mm del otro
+BIEN  Control ceja_ext.L     (ceja_ext): mueve 10.0 mm de su lado y 0.01 mm del otro
+BIEN  Control ceja_ext.R     (ceja_ext): mueve 10.0 mm de su lado y 0.01 mm del otro
+BIEN  Control ceja_int.L     (ceja_junta): mueve 6.9 mm de su lado y 0.01 mm del otro
+BIEN  Control ceja_int.R     (ceja_junta): mueve 6.9 mm de su lado y 0.01 mm del otro
+BIEN  Control ceja_int.L     (frente): mueve 10.9 mm de su lado y 0.01 mm del otro
+BIEN  Control ceja_int.R     (frente): mueve 10.9 mm de su lado y 0.01 mm del otro
+BIEN  Control parpado_sup.L  (parpado_abre): mueve 5.4 mm de su lado y 0.01 mm del otro
+BIEN  Control parpado_sup.R  (parpado_abre): mueve 5.4 mm de su lado y 0.01 mm del otro
+BIEN  Control parpado_sup.L  (parpado_cierra): mueve 14.1 mm de su lado y 0.01 mm del otro
+BIEN  Control parpado_sup.R  (parpado_cierra): mueve 14.1 mm de su lado y 0.01 mm del otro
+BIEN  Control parpado_inf.L  (parpado_inf): mueve 4.1 mm de su lado y 0.01 mm del otro
+BIEN  Control parpado_inf.R  (parpado_inf): mueve 4.1 mm de su lado y 0.01 mm del otro
+BIEN  Control comisura.L     (comisura): mueve 7.5 mm de su lado y 0.01 mm del otro
+BIEN  Control comisura.R     (comisura): mueve 7.5 mm de su lado y 0.01 mm del otro
+BIEN  Control comisura.L     (boca_ancho): mueve 7.0 mm de su lado y 0.01 mm del otro
+BIEN  Control comisura.R     (boca_ancho): mueve 7.0 mm de su lado y 0.01 mm del otro
+BIEN  Control mandibula      (mandibula): mueve 30.4 mm de su lado y 0.00 mm del otro
+BIEN  Un control llevado muy lejos se detiene en su límite (10.9 mm)
+BIEN  Todos los controles existen
+BIEN  Expresión miedo        : error 0.000 mm, mayor salto en 10 pasos 2.4 mm
+BIEN  Expresión sorpresa     : error 0.000 mm, mayor salto en 10 pasos 2.6 mm
+BIEN  Expresión tristeza     : error 0.000 mm, mayor salto en 10 pasos 0.5 mm
+BIEN  Expresión enojo        : error 0.000 mm, mayor salto en 10 pasos 0.3 mm
+BIEN  Expresión preocupacion : error 0.000 mm, mayor salto en 10 pasos 0.3 mm
+BIEN  Neutral: la cara vuelve exactamente a la original
+BIEN  41 transiciones de 0,4 s: valores entre 0.00 y 1.00, mayor avance por cuadro 3.2 mm
+RESULTADO: 0 fallas

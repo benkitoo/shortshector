@@ -1,0 +1,6 @@
+[
+  {"prenda": "camiseta", "color": [0.055, 0.055, 0.06], "tela": "algodon", "desgaste": 0.5},
+  {"prenda": "campera", "color": [0.018, 0.017, 0.018], "tela": "cuero", "desgaste": 0.5},
+  {"prenda": "jean", "color": [0.022, 0.022, 0.025], "tela": "denim", "desgaste": 0.5},
+  {"prenda": "botas", "color": [0.012, 0.011, 0.011], "tela": "cuero", "desgaste": 0.5}
+]
