@@ -115,9 +115,9 @@ Con `--lista` muestra todo lo disponible. Con `--cuadro 40` guarda una sola imag
 
 Las imágenes de todos están en `biblioteca/fondos/CATALOGO.jpg`.
 
-- **Con día y noche** (`bar_dia`, `bar_noche`): `parada_colectivo`, `callejon`, `estacion_servicio`, `dormitorio`, `living`, `oficina_policial`, `juzgado`, `pasillo_hospital`, `bar`, `aula`, `deposito`, `pasillo_edificio`, `laboratorio`, `interior_auto`.
+- **Con día y noche** (`bar_dia`, `bar_noche`): `parada_colectivo`, `callejon`, `estacion_servicio`, `dormitorio`, `living`, `oficina_policial`, `juzgado`, `pasillo_hospital`, `bar`, `aula`, `deposito`, `pasillo_edificio`, `laboratorio`, `interior_auto`, `jardin_medianera`.
 - **Con día, atardecer y noche:** `calle_barrio`, `ruta`, `bosque`, `cementerio`.
-- **Con una sola luz:** `sala_interrogatorio`, `heladeria`, `heladeria_noche`, `celda`, `casa_frente`, `cocina`, `almanaque`, `expediente`, `pizarra_investigacion`.
+- **Con una sola luz:** `sala_interrogatorio`, `heladeria`, `heladeria_noche`, `celda`, `casa_frente`, `cocina`, `almanaque`, `expediente`, `pizarra_investigacion`, `obra_medianera`.
 
 ### Cámaras
 
@@ -138,7 +138,7 @@ Las imágenes de todos están en `biblioteca/fondos/CATALOGO.jpg`.
 | `polvo` | Partículas en el aire |
 | `cinta` | Cinta de «NO PASAR» delante del personaje |
 
-`lluvia`, `niebla` y `relampago` son para exteriores.
+`lluvia`, `niebla` y `relampago` son para exteriores. En `obra_medianera`, `desmoronar(t, cuadro)` hace caer la tierra (solo por código).
 
 ### Sumar un lugar
 

@@ -38,3 +38,7 @@ Medido en el servidor de Claude, sin placa de video, en un cuadro del plano medi
 - Con 1 muestra por cuadro, un cuadro ya tardaba unos 8 segundos: casi la mitad del tiempo no depende de la calidad.
 - Quitar el brillo de piel y telas y bajar la resolución de las sombras casi no ayudó.
 - Con una GTX 1660 Super, 1080×1920 y 16 muestras: 1,8 segundos por cuadro. Con esa placa conviene renderizar todo a 30 cuadros por segundo.
+
+## Caso Diego Fernández Lima (en curso)
+
+Carpeta `casos/coghlan`: guion verificado, narración, 16 tomas, sonido y textos. Para renderizarlo: `renderizar_short.py -- --caso coghlan`. Leer `datos_y_fuentes.md` antes de publicar: la causa sigue abierta.

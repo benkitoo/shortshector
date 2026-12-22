@@ -1,0 +1,46 @@
+{
+  "nombre": "Albanil",
+  "escala_cabeza": 1.16,
+  "robustez_manos": 1.16,
+  "rostro": {
+    "cuadratura": 3.5,
+    "detalle_rasgos": 0.55,
+    "ancho_mandibula": 0.96,
+    "ancho_nariz": 1.0,
+    "largo_nariz": 1.0,
+    "ancho_boca": 1.0,
+    "grosor_labios": 1.0,
+    "tamano_ojos": 1.0,
+    "separacion_ojos": 0.0325,
+    "apertura_parpados": 1.0,
+    "grosor_cejas": 1.0,
+    "barba_corta": 0.5
+  },
+  "colores": {
+    "piel": [
+      0.4,
+      0.215,
+      0.135
+    ],
+    "labios": [
+      0.34,
+      0.125,
+      0.1
+    ],
+    "cabello": [
+      0.022,
+      0.013,
+      0.008
+    ],
+    "iris": [
+      0.1,
+      0.055,
+      0.025
+    ]
+  },
+  "cabello": {
+    "estilo": "corto_lateral",
+    "volumen": 1.0
+  },
+  "ropa": "albanil"
+}

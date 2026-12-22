@@ -7,6 +7,7 @@ from mathutils import Matrix, Vector
 
 from .escena import luz
 from .escenarios.comunes import auto, foco
+from .escenarios.medianera import HUECO
 from .escenarios.piezas import Pieza, texto
 from .geometria import crear_malla
 from .materiales import liso, luminoso
@@ -261,3 +262,48 @@ def aplicar(t, *nombres):
         if nombre not in EFECTOS:
             raise ValueError(f"No existe el efecto «{nombre}». Opciones: {', '.join(EFECTOS)}")
         EFECTOS[nombre](t)
+
+
+def desmoronar(t, inicio, dura=48):
+    """Los terrones de `obra_medianera` ceden, caen y ruedan hasta quedar apilados. Primero el borde, después el resto."""
+    azar = np.random.default_rng(21)
+    terrones = sorted((o for o in t.objetos_del_escenario if o.name.startswith("Terron")), key=lambda o: o.location.y - .5 * o.location.z)
+    apilados = []
+    for i, o in enumerate(terrones):
+        p0, giro, u = o.location.copy(), Vector(o.rotation_euler), i / len(terrones)
+        radio = max(o.dimensions) / 2
+        # unos pocos avisan antes; el grueso cae junto
+        sale = inicio + (i * 5 if i < 4 else 24 + round((u ** 1.5) * dura * .55 + azar.uniform(0, 5)))
+        mejor = None
+        for _ in range(45):                                        # el lugar más bajo, sin alejarse de más
+            x, y = HUECO[0] + azar.normal(0, .27), 1.70 - abs(azar.normal(0, .30))
+            z = radio * .55
+            for ox, oy, oz, r in apilados:
+                d2, s = (x - ox) ** 2 + (y - oy) ** 2, (radio + r) * .70
+                if d2 < s * s:
+                    z = max(z, oz + math.sqrt(s * s - d2))
+            costo = z + .22 * math.hypot(x - HUECO[0], y - 1.62)
+            if mejor is None or costo < mejor[0]:
+                mejor = (costo, x, y, z)
+        _, x, y, z = mejor
+        apilados.append((x, y, z, radio))
+        cae = max(5, round(30 * math.sqrt(2 * max(p0.z - z, .03) / 9.8) * 1.25))
+        rueda = int(azar.integers(5, 13))
+        corto = Vector((p0.x + (x - p0.x) * .72, p0.y + (y - p0.y) * .72, z))
+        vuelta = Vector(azar.uniform(-1, 1, 3)) * (1.6 + 1.5 * (1 - u)) + Vector((1.5, 0, 0))
+        o.keyframe_insert("location", frame=sale)
+        o.keyframe_insert("rotation_euler", frame=sale)
+        for c in range(1, cae + rueda + 1):
+            if c <= cae:
+                s = c / cae
+                lugar = Vector((p0.x + (corto.x - p0.x) * s, p0.y + (corto.y - p0.y) * s, p0.z + (z - p0.z) * s * s))
+                g = .75 * s
+            else:
+                s = 1 - (1 - (c - cae) / rueda) ** 2
+                lugar, g = corto.lerp(Vector((x, y, z)), s), .75 + .25 * s
+            o.location, o.rotation_euler = lugar, giro + vuelta * g
+            o.keyframe_insert("location", frame=sale + c)
+            o.keyframe_insert("rotation_euler", frame=sale + c)
+        for f in o.animation_data.action.fcurves:
+            for k in f.keyframe_points:
+                k.interpolation = "LINEAR"

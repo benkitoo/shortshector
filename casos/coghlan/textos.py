@@ -29,4 +29,4 @@ AVISO = "RECONSTRUCCIÓN"
 CIERRE = (59.60, 62.80, "Caso Diego Fernández Lima", "Reconstrucción con personajes ficticios. La causa sigue abierta y no hay condenados")
 
 # fundidos entre una toma y la siguiente
-FUNDIDOS = {}
+FUNDIDOS = {1: .8}
