@@ -83,3 +83,55 @@ def sostener(rig, lado, objeto, lugar=(0, .078, .030), giro=(0, 0, 0)):
     objeto.parent, objeto.parent_type, objeto.parent_bone = rig, "BONE", h.name
     objeto.matrix_parent_inverse = (mano @ Matrix.Translation((0, h.length, 0))).inverted()
     objeto.location, objeto.rotation_euler = punto, [math.radians(g) for g in giro]
+
+
+# ---------------------------------------------------------------- poses completas para las marcas de un escenario
+
+def _parado(raiz, rig, marca):
+    """De pie y quieto, con el peso apenas cargado en una pierna y los brazos sueltos."""
+    marcar_hueso(rig, "columna1", 1, giro=(1, 0, 1.2))
+    for s, m in LADOS:
+        marcar_hueso(rig, "brazo" + s, 1, giro=(3 + 2 * m, 0, 0))
+        marcar_hueso(rig, "antebrazo" + s, 1, giro=(13 - 3 * m, 0, 0))
+        cerrar_dedos(rig, s, 1, (12, 20, 11))
+
+
+def _sentado(raiz, rig, marca):
+    """Sentado, con las manos sobre los muslos."""
+    asiento = marca["asiento"] / raiz.scale[2]
+    sentar(raiz, rig, asiento, inclinacion=4)
+    for s, m in LADOS:
+        apoyar_mano(rig, s, 1, (m * .115, -.055, asiento + .222), (-m * .30, -1, -.18), .35)
+        cerrar_dedos(rig, s, 1, (10, 18, 10))
+    marcar_hueso(rig, "columna1", 1, giro=(6, 0, 0))
+    marcar_hueso(rig, "pecho", 1, giro=(3, 0, 0))
+
+
+def _en_la_mesa(raiz, rig, marca):
+    """Sentado a una mesa, con las manos apoyadas."""
+    e = raiz.scale[2]
+    sentar(raiz, rig, marca["asiento"] / e)
+    alto = marca["mesa"] / e + .062
+    apoyar_mano(rig, ".L", 1, (.140, .050, alto), (-.62, -1, -.02))
+    apoyar_mano(rig, ".R", 1, (-.128, .040, alto + .004), (.62, -1, -.02))
+    marcar_hueso(rig, "columna1", 1, giro=(5, 0, 0))
+    marcar_hueso(rig, "pecho", 1, giro=(4, 0, 0))
+
+
+def _al_volante(raiz, rig, marca):
+    """Sentado, con las dos manos en un volante centrado en (0, -.20, .80) y 18,5 cm de radio."""
+    e = raiz.scale[2]
+    sentar(raiz, rig, marca["asiento"] / e, inclinacion=-4)
+    for s, m in LADOS:
+        orientar_mano(rig, s, 1, Vector((m * .200, -.095, .835)) / e, (-m * .30, -1, .42), (-m, -.30, -.45))
+        cerrar_dedos(rig, s, 1, (38, 58, 34), 1)
+    marcar_hueso(rig, "columna1", 1, giro=(1, 0, 0))
+
+
+POSES = {"parado": _parado, "sentado": _sentado, "mesa": _en_la_mesa, "volante": _al_volante}
+
+
+def colocar(raiz, rig, marca):
+    """Pone al personaje en la pose que pide la marca del escenario."""
+    POSES[marca["pose"]](raiz, rig, marca)
+    bpy.context.view_layer.update()

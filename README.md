@@ -26,6 +26,7 @@ Cada ejecución reemplaza el `.blend`. Si lo editaste a mano, guardalo antes con
 | `scripts` | Programas que se ejecutan con Blender |
 | `biblioteca/personajes` | Archivos `.blend` de personajes |
 | `biblioteca/escenarios` | Escenarios reutilizables |
+| `biblioteca/fondos` | Cada escenario ya renderizado, y el catálogo |
 | `estudio3d/escenarios` | Código de los escenarios |
 | `aprendizaje` | Errores anteriores, reglas y control previo al render. Leer antes de animar |
 | `casos` | Guion, datos y fuentes de cada caso |
@@ -81,7 +82,70 @@ Los pasos 2 y 3 necesitan Python, numpy y ffmpeg, no Blender.
 
 Para un caso nuevo, copiá la carpeta `casos/madaf`. `estudio3d/tomas.py` trae personajes y escenarios de la biblioteca (`t.personaje`, `t.escenario`) y mueve la cámara (`t.plano`). `estudio3d/poses.py` tiene poses listas: sentar, apoyar las manos, sostener un objeto y respirar.
 
-Escenarios disponibles: `sala_interrogatorio`, `heladeria`, `heladeria_noche`, `celda`, `casa_frente`, `cocina`, `almanaque` y `expediente`.
+## Armar una toma rápido
+
+Los lugares ya tienen luces, cámaras y marcas donde se ubica el personaje. No hay que recrear nada.
+
+**Sin código:** doble clic en `nueva_toma.bat`. Pregunta lugar, personaje, expresión, cámara, efectos, duración y calidad. El video queda en `salida/videos/tomas`.
+
+**Con un comando:**
+
+    blender --background --factory-startup --python scripts/crear_toma.py -- --escenario calle_barrio_noche --personaje joven --marca vereda --camara medio --efectos lluvia sirenas --expresion miedo --segundos 4 --calidad notebook
+
+Con `--lista` muestra todo lo disponible. Con `--cuadro 40` guarda una sola imagen, para probar. Con `--guardar` deja también el `.blend` en `animaciones/`.
+
+**Dentro de un caso** (`casos/NOMBRE/tomas.py`):
+
+    from estudio3d.receta import armar
+
+    def toma_02(t):
+        armar(t, "calle_barrio_noche", "joven", "vereda", "medio", ("lluvia", "sirenas"), "miedo")
+
+| Calidad | Tamaño | Cuadros por segundo | Para qué |
+|---|---|---|---|
+| `borrador` | 324×576 | 10 | Ver si la toma funciona |
+| `notebook` | 724×1286 | 15 | Versión liviana en la notebook |
+| `final` | 1080×1920 | 30 | Entrega, mejor en la PC con placa |
+
+**Tomas sin personaje:** `biblioteca/fondos` tiene cada lugar ya renderizado a 1080×1920. Esto hace un video con un acercamiento lento, sin armar la escena 3D:
+
+    blender --background --factory-startup --python scripts/crear_toma.py -- --fondo ruta_noche_general --segundos 4 --calidad final
+
+### Lugares
+
+Las imágenes de todos están en `biblioteca/fondos/CATALOGO.jpg`.
+
+- **Con día y noche** (`bar_dia`, `bar_noche`): `parada_colectivo`, `callejon`, `estacion_servicio`, `dormitorio`, `living`, `oficina_policial`, `juzgado`, `pasillo_hospital`, `bar`, `aula`, `deposito`, `pasillo_edificio`, `laboratorio`, `interior_auto`.
+- **Con día, atardecer y noche:** `calle_barrio`, `ruta`, `bosque`, `cementerio`.
+- **Con una sola luz:** `sala_interrogatorio`, `heladeria`, `heladeria_noche`, `celda`, `casa_frente`, `cocina`, `almanaque`, `expediente`, `pizarra_investigacion`.
+
+### Cámaras
+
+`general` y `detalle` son del lugar. `entero`, `medio` y `corto` siguen al personaje, y se corren solas si un mueble tapa la cara.
+
+### Efectos
+
+| Efecto | Qué hace |
+|---|---|
+| `lluvia` | Lluvia, piso mojado y cielo cubierto. No cae bajo techo |
+| `niebla` | Tapa de a poco lo que está lejos |
+| `relampago` | Uno o dos relámpagos |
+| `sirenas` | Reflejos rojos y azules sobre la escena |
+| `patrullero` | Suma un patrullero con las balizas prendidas |
+| `parpadeo` | La luz del lugar falla |
+| `apagon` | Se corta la luz cerca del final |
+| `linterna` | Haz que barre el lugar desde la cámara |
+| `polvo` | Partículas en el aire |
+| `cinta` | Cinta de «NO PASAR» delante del personaje |
+
+`lluvia`, `niebla` y `relampago` son para exteriores.
+
+### Sumar un lugar
+
+1. Agregá una función en `estudio3d/escenarios/exteriores.py` o `interiores.py`. Las piezas comunes (habitación, ventana, mesa, auto, árbol, farol) están en `comunes.py`. Terminá con `ficha(...)`, que define marcas y cámaras.
+2. `scripts/crear_escenario.py -- --escenario NOMBRE` guarda el archivo.
+3. `scripts/probar_escenarios.py -- --escenarios NOMBRE` pone un personaje en cada marca y avisa si atraviesa algo, si no pisa el suelo o si la cámara está tapada.
+4. `scripts/renderizar_fondos.py -- --escenarios NOMBRE` guarda las imágenes.
 
 ## Cambiar la ropa
 
@@ -99,7 +163,7 @@ Para sumar un peinado, agregá una función a `ESTILOS` en `cabello.py`. Para su
 
 ## Estado
 
-Listo: cinco personajes con rostro, expresiones, ropa y rig; ocho escenarios; y las 13 tomas, el sonido y el montaje del caso Madaf.
+Listo: cinco personajes con rostro, expresiones, ropa y rig; 49 archivos de escenario, con efectos y armado automático de tomas; y las 13 tomas, el sonido y el montaje del caso Madaf.
 Todavía no: ciclos de caminata y labios sincronizados con la voz.
 
 Las tipografías de `recursos/fuentes` son Oswald, con licencia abierta (OFL).

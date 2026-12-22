@@ -4,7 +4,7 @@ import math
 import numpy as np
 
 from ..escena import luz
-from ..materiales import baldosas, franjas, liso, luminoso, madera, metal_pintado, pared, ruidoso, tela
+from ..materiales import baldosas, liso, luminoso, madera, metal_pintado, pared, ruidoso, tela
 from .comunes import (FRIA, LUNA, TIBIA, ambiente, cuadro, ficha, foco, habitacion, lampara, libros, luz_de_ventana, mesa, mueble,
                       puerta_cerrada, silla, tubo, velador)
 from .piezas import Pieza, texto
@@ -43,7 +43,7 @@ def dormitorio(col, momento):
     cuadro(col, (-.55, 1.80, 1.75), (.38, .50), (.16, .20, .24))
     Pieza().caja((-.55, -.35, .010), (1.5, 1.9, .018)).crear("Alfombra", tela("Alfombra", (.20, .10, .085), "algodon"), col, .006)
     luz_de_ventana(col, momento, 2.1, v, (0, .2, .9))
-    luz("Rebote", (1.6, -2.4, 2.3), (0, .4, 1), 14 if momento == DIA else 5, 1.6, (1, .92, .82) if momento == DIA else LUNA, col)
+    luz("Rebote", (1.6, -2.4, 2.3), (0, .4, 1), 14 if momento == DIA else 13, 1.6, (1, .92, .82) if momento == DIA else LUNA, col)
     ficha(col, {"cama": dict(lugar=(.55, -.62, 0), giro=-4, pose="sentado", asiento=.46), "ventana": dict(lugar=(-1.15, .15, 0), giro=-25, pose="parado")},
           dict(desde=(.10, -3.4, 1.45), hasta=(.05, -2.9, 1.40), mira=(.15, .6, 1.05), lente=28),
           dict(desde=(-.6, .1, 1.05), hasta=(-.5, .3, 1.0), mira=(.1, 1.5, .68), lente=44))
@@ -81,7 +81,7 @@ def living(col, momento):
     if momento == NOCHE:
         luz("Luz TV", (1.88, -.14, .85), (0, .3, .9), 16, .38, (.50, .66, 1), col)
     luz_de_ventana(col, momento, 2.3, v, (.1, .5, .8))
-    luz("Rebote", (1.6, -2.6, 2.3), (0, .6, 1), 16 if momento == DIA else 5, 1.6, (1, .90, .78) if momento == DIA else LUNA, col)
+    luz("Rebote", (1.6, -2.6, 2.3), (0, .6, 1), 16 if momento == DIA else 18, 1.6, (1, .90, .78) if momento == DIA else LUNA, col)
     ficha(col, {"sillon": dict(lugar=(-.35, .52, 0), giro=4, pose="sentado", asiento=.47), "parado": dict(lugar=(-.9, -.10, .02), giro=-10, pose="parado")},
           dict(desde=(.25, -3.4, 1.45), hasta=(.20, -2.9, 1.38), mira=(.10, .8, .98), lente=28),
           dict(desde=(-.75, .25, 1.05), hasta=(-.9, .45, 1.0), mira=(-1.55, 1.48, .76), lente=48))
@@ -95,7 +95,7 @@ def oficina_policial(col, momento):
     chapa, tabla, negro = metal_pintado("Chapa gris", (.17, .185, .175), .5), madera("Escritorio", (.16, .085, .042)), liso("Plastico negro", (.018, .018, .020), .42)
     mesa(col, (0, -.32), (1.45, .74, .74), tabla, .06, chapa)
     Pieza().caja((0, -.655, .46), (1.30, .02, .50)).crear("Escritorio frente", tabla, col)
-    silla("Silla policia", (0, .40, 0), 0, metal_pintado("Cano negro", (.030, .031, .033), .4), tela("Tapizado", (.05, .06, .055), "cuero"), col)
+    silla("Silla policia", (0, .40, 0), 0, metal_pintado("Cano negro", (.030, .031, .033), .4), liso("Tapizado", (.05, .06, .055), .45), col)
     # máquina de escribir, papeles, teléfono y lámpara de escritorio
     Pieza((.44, -.36, .74), -12).caja((0, 0, .045), (.32, .30, .09), 0).caja((0, .09, .115), (.34, .10, .07)).cano((-.20, .09, .15), (.20, .09, .15), .022).crear("Maquina", metal_pintado("Maquina", (.09, .12, .11), .3), col, .012)
     t = Pieza((.44, -.36, .74), -12)
@@ -195,7 +195,7 @@ def juzgado(col, momento):
         p.caja((-1.12 + i * .75, 1.99, .78), (.60, .03, .66))
     p.crear("Estrado paneles", nogal, col, .012)
     for i, x in enumerate((-.85, 0, .85)):
-        Pieza().caja((x, 2.95, 1.35), (.56, .12, 1.15 + (.25 if i == 1 else 0))).caja((x, 2.72, .78), (.56, .50, .10)).crear(f"Sillon juez {i}", tela("Cuero sillon", (.10, .030, .022), "cuero"), col, .04)
+        Pieza().caja((x, 2.95, 1.35), (.56, .12, 1.15 + (.25 if i == 1 else 0))).caja((x, 2.72, .78), (.56, .50, .10)).crear(f"Sillon juez {i}", liso("Cuero sillon", (.10, .030, .022), .42), col, .04)
     Pieza((.55, 2.05, 1.31), 15).cano((-.07, 0, .035), (.07, 0, .035), .032, 18).cano((.0, 0, .035), (.0, -.20, .030), .010).crear("Martillo", nogal, col)
     Pieza().torno((0, 3.30, 2.74), [(0, 0), (0, .01)], 8)
     Pieza().cano((0, 3.40, 2.85), (0, 3.36, 2.85), .26, 40).crear("Emblema", liso("Bronce emblema", (.32, .22, .09), .35, 1), col, .01)
@@ -211,7 +211,7 @@ def juzgado(col, momento):
         Pieza((x, .5, .76), 8).caja((0, 0, .012), (.24, .33, .024)).crear(f"Expediente {i}", ruidoso("Cartulina", (.38, .25, .12), .15, 8), col, .002)
     if momento == DIA:
         luz_de_ventana(col, momento, 3.2, v, (0, .2, .9), 1.7)
-    luz("Techo suave", (0, .3, 3.45), (0, .5, 0), 150 if momento == DIA else 95, 2.6, (1, .86, .68), col)
+    luz("Techo suave", (0, .3, 3.45), (0, .5, 0), 150 if momento == DIA else 125, 2.6, (1, .86, .68), col)
     luz("Relleno", (1.8, -4.0, 2.8), (0, 0, 1), 60, 2.0, (.84, .88, 1), col)
     ficha(col, {"declarante": dict(lugar=(0, 0, 0), giro=0, pose="sentado", asiento=.415), "de_pie": dict(lugar=(.75, -.05, 0), giro=-6, pose="parado")},
           dict(desde=(.35, -4.4, 1.55), hasta=(.25, -3.6, 1.50), mira=(0, 1.6, 1.45), lente=28),
@@ -254,7 +254,7 @@ def pasillo_hospital(col, momento):
     c.caja((-1.0, 6.2, .70), (.64, 1.95, .05)).crear("Camilla", cromo, col)
     Pieza().caja((-1.0, 6.2, .78), (.60, 1.90, .11)).crear("Camilla colchon", liso("Sabana", (.46, .47, .45), .95), col, .03)
     for i, y in enumerate((-2.2, .8, 3.8, 6.8, 9.6)):
-        tubo(col, 0, y, 2.7, (30 if noche else 62), (.78, .95, .92), 0, not (noche and i in (1, 3)))
+        tubo(col, 0, y, 2.7, (56 if noche else 62), (.78, .95, .92), 0, not (noche and i in (1, 3)))
     luz("Relleno", (0, -3.9, 2.0), (0, 0, 1.2), 12 if noche else 34, 1.4, (.80, .92, 1), col)
     ficha(col, {"centro": dict(lugar=(-.15, .2, 0), giro=0, pose="parado"), "fondo": dict(lugar=(.1, 5.0, 0), giro=0, pose="parado"),
                 "espera": dict(lugar=(.72, .71, 0), giro=-90, pose="sentado", asiento=.46)},
@@ -268,7 +268,7 @@ def bar(col, momento):
     v = (-1.1, .7, .85, 2.15)
     habitacion(col, pared("Pared bar", (.15, .065, .045), (.36, .29, .19), 1.1), baldosas("Damero", (.32, .29, .23), (.045, .042, .040), .30), ancho=2.4, fondo=2.9, ventana=v, alto=2.9)
     roble, hierro = madera("Roble", (.15, .078, .038)), metal_pintado("Hierro bar", (.035, .036, .036), .4)
-    Pieza().torno((0, -.24, 0), [(.24, 0), (.24, .02), (.035, .05), (.030, .70), (.12, .715), (0, .715)], 28).crear("Mesa pie", hierro, col)
+    Pieza().torno((0, -.24, 0), [(.15, 0), (.15, .02), (.035, .05), (.030, .70), (.12, .715), (0, .715)], 28).crear("Mesa pie", hierro, col)
     Pieza().torno((0, -.24, .712), [(0, 0), (.44, 0), (.45, .012), (.44, .028), (0, .028)], 48).crear("Mesa tapa", roble, col)
     silla("Silla bar", (0, .40, 0), 0, roble, roble, col)
     silla("Silla vacia", (.10, -1.02, 0), 172, roble, roble, col)
@@ -297,7 +297,7 @@ def bar(col, momento):
     if noche:
         luz("Neon", (-2.28, -.2, 1.9), (0, .1, 1), 16, .8, (1, .16, .10), col)
     luz("Relleno", (1.8, -3.0, 2.4), (0, .2, 1), 7 if noche else 18, 1.6, (.86, .88, 1), col)
-    ficha(col, {"mesa": dict(lugar=(0, 0, 0), giro=0, pose="mesa", asiento=.415, mesa=.74), "barra": dict(lugar=(1.35, .72, 0), giro=-12, pose="parado")},
+    ficha(col, {"mesa": dict(lugar=(0, 0, 0), giro=0, pose="mesa", asiento=.415, mesa=.74, camaras=["medio", "corto"]), "barra": dict(lugar=(1.35, .72, 0), giro=-12, pose="parado")},
           dict(desde=(.70, -3.35, 1.50), hasta=(.60, -2.9, 1.45), mira=(.05, .5, 1.10), lente=30),
           dict(desde=(.45, -.95, 1.12), hasta=(.38, -.80, 1.06), mira=(.12, -.22, .77), lente=48))
     return ambiente(momento)
@@ -327,9 +327,9 @@ def aula(col, momento):
     libros(col, (1.45, 2.4, .76), .24, .23, 7)
     Pieza().cano((-2.0, 3.2, 2.45), (-2.0, 3.17, 2.45), .15, 36).crear("Reloj", liso("Cuadrante", (.55, .52, .43), .5), col)
     for i, y in enumerate((-2.2, 1.2)):
-        tubo(col, 0, y, 3.0, 20 if momento == DIA else 42, giro=90, prendido=momento == DIA or i == 1)
+        tubo(col, 0, y, 3.0, 20 if momento == DIA else 60, giro=90, prendido=momento == DIA or i == 1)
     luz_de_ventana(col, momento, 2.9, v, (.1, .6, .9), 1.6)
-    luz("Relleno", (2.2, -4.0, 2.5), (0, 0, 1), 30 if momento == DIA else 8, 1.8, (.92, .92, 1), col)
+    luz("Relleno", (2.2, -4.0, 2.5), (0, 0, 1), 30 if momento == DIA else 26, 1.8, (.92, .92, 1), col)
     ficha(col, {"frente": dict(lugar=(-.75, 2.35, 0), giro=6, pose="parado"), "pasillo": dict(lugar=(-.02, -.30, 0), giro=0, pose="parado")},
           dict(desde=(.45, -4.35, 1.65), hasta=(.35, -3.7, 1.60), mira=(0, 1.6, 1.25), lente=28),
           dict(desde=(-.5, -.5, 1.30), hasta=(-.3, .2, 1.40), mira=(.4, 3.1, 1.60), lente=34))
@@ -367,9 +367,9 @@ def deposito(col, momento):
         c.caja((x, y, a / 2 + (.5 if a == .36 else 0)), (a, a, a))
     c.crear("Cajas", ruidoso("Carton", (.24, .155, .075), .2, 6, .9, .2), col, .006)
     noche = momento == NOCHE
-    lampara(col, 0, .15, 2.55, 4.2, 190 if noche else 60)
+    lampara(col, 0, .15, 2.55, 4.2, 300 if noche else 60)
     luz_de_ventana(col, momento, 3.4, (1.2, 2.8, 2.5, 3.4), (.2, .6, .6), 2.2)
-    luz("Relleno", (2.6, -4.0, 3.2), (0, .5, 1), 26 if noche else 60, 2.0, (.56, .70, 1), col)
+    luz("Relleno", (2.6, -4.0, 3.2), (0, .5, 1), 70 if noche else 60, 2.0, (.56, .70, 1), col)
     luz("Contra", (-.3, 5.2, 3.6), (0, .3, 1.2), 60 if noche else 90, 1.0, (.55, .72, 1), col)
     ficha(col, {"silla": dict(lugar=(0, 0, 0), giro=0, pose="sentado", asiento=.415), "parado": dict(lugar=(-.95, .3, 0), giro=6, pose="parado")},
           dict(desde=(.75, -4.3, 1.55), hasta=(.60, -3.6, 1.50), mira=(0, 1.4, 1.55), lente=28),
@@ -405,7 +405,7 @@ def pasillo_edificio(col, momento):
         prendido = not noche or i != 0
         Pieza().torno((0, y, 2.50), [(0, 0), (.10, .015), (.13, .06), (.13, .10)], 28).crear(f"Foco {i}", luminoso("Plafon", (1, .74, .44), 7) if prendido else liso("Plafon apagado", (.34, .32, .28), .4), col).visible_shadow = False
         if prendido:
-            foco(f"Luz foco {i}", (0, y, 2.46), (0, y, 0), 70 if noche else 95, 150, (1, .76, .48), col, .8, .10)
+            foco(f"Luz foco {i}", (0, y, 2.46), (0, y, 0), 110 if noche else 95, 150, (1, .76, .48), col, .8, .10)
     luz("Relleno", (0, -3.7, 1.9), (0, 0, 1.2), 7 if noche else 26, 1.2, (.62, .76, 1), col)
     ficha(col, {"cerca": dict(lugar=(0, .1, 0), giro=0, pose="parado"), "puerta": dict(lugar=(.05, 4.9, 0), giro=0, pose="parado")},
           dict(desde=(.15, -3.7, 1.35), hasta=(.10, -2.9, 1.38), mira=(0, 3, 1.35), lente=30),
@@ -453,9 +453,9 @@ def laboratorio(col, momento):
     luz("Luz negatoscopio", (-1.05, 1.78, 1.12), (0, 0, 1.2), 16, .7, (.80, .93, 1), col)
     mueble(col, "Mueble bajo", (.95, 1.62), (2.2, .46, .90), blanco, 3, 4)
     noche = momento == NOCHE
-    tubo(col, -.7, -.2, 2.65, 24 if noche else 62, prendido=not noche)
-    tubo(col, .7, -.2, 2.65, 30 if noche else 62)
-    luz("Relleno", (1.7, -3.0, 2.2), (0, 0, 1.2), 6 if noche else 24, 1.5, FRIA, col)
+    tubo(col, -.7, -.2, 2.65, 40 if noche else 62, prendido=not noche)
+    tubo(col, .7, -.2, 2.65, 52 if noche else 62)
+    luz("Relleno", (1.7, -3.0, 2.2), (0, 0, 1.2), 16 if noche else 24, 1.5, FRIA, col)
     ficha(col, {"mesada": dict(lugar=(.02, .28, 0), giro=0, pose="parado"), "adelante": dict(lugar=(1.35, -1.05, 0), giro=-15, pose="parado")},
           dict(desde=(.45, -3.4, 1.60), hasta=(.35, -2.95, 1.55), mira=(0, .6, 1.25), lente=28),
           dict(desde=(.55, -1.25, 1.35), hasta=(.40, -1.10, 1.28), mira=(.05, -.35, .95), lente=42))
@@ -465,7 +465,7 @@ def laboratorio(col, momento):
 def interior_auto(col, momento):
     """Interior de un auto, visto por el parabrisas. Quien maneja va en el origen; el acompañante, a su derecha."""
     noche = momento == NOCHE
-    cuero, plastico, chapa = tela("Tapizado auto", (.065, .055, .045), "cuero"), liso("Tablero", (.026, .025, .024), .55), metal_pintado("Chapa auto", (.055, .075, .105), .1)
+    cuero, plastico, chapa = ruidoso("Tapizado auto", (.075, .062, .050), .15, 9, .55, .3), liso("Tablero", (.026, .025, .024), .55), liso("Chapa auto", (.045, .062, .090), .28)
     # el volante queda en x = 0; el centro del auto, en x = -.38
     cx = -.38
     for i, x in enumerate((0, -.76)):
@@ -490,6 +490,7 @@ def interior_auto(col, momento):
         p.cano((x0, -.92, .88), (x1, -.12, 1.46), .032).cano((x0, .78, .86), (x1, .74, 1.46), .038).cano((x0, 2.15, .92), (x1, 1.62, 1.46), .045)
         p.caja((cx + s * .79, .65, .50), (.07, 3.1, .72))
     p.cano((cx - .66, -.12, 1.46), (cx + .66, -.12, 1.46), .030).crear("Carroceria", chapa, col, .010)
+    Pieza().caja((cx, .55, -.03), (1.5, 3.2, .06)).crear("Piso auto", plastico, col)
     Pieza().caja((cx, -1.65, .80), (1.52, 1.55, .08), 3).crear("Capot", chapa, col, .03)
     q = Pieza()
     for s in (-1, 1):
@@ -517,9 +518,9 @@ def interior_auto(col, momento):
 
 
 def _fin_auto(col, cielo):
-    ficha(col, {"conductor": dict(lugar=(0, 0, 0), giro=0, pose="volante", asiento=.40), "acompanante": dict(lugar=(-.76, 0, 0), giro=0, pose="sentado", asiento=.40)},
-          dict(desde=(-.20, -2.35, 1.32), hasta=(-.18, -2.05, 1.30), mira=(-.36, .3, 1.05), lente=36),
-          dict(desde=(-.42, .62, 1.22), hasta=(-.40, .55, 1.20), mira=(.0, -.30, .84), lente=30))
+    ficha(col, {"conductor": dict(lugar=(0, 0, 0), giro=0, pose="volante", asiento=.40, camaras=["medio", "corto"]), "acompanante": dict(lugar=(-.76, 0, 0), giro=0, pose="sentado", asiento=.40, camaras=["medio", "corto"])},
+          dict(desde=(-.20, -2.35, 1.32), hasta=(-.18, -2.05, 1.30), mira=(-.36, .3, 1.12), lente=50),
+          dict(desde=(-.42, .62, 1.22), hasta=(-.40, .55, 1.20), mira=(.0, -.30, .84), lente=30), exterior=True, techos=[(-1.4, .6, -2.6, 2.4)])
     return cielo
 
 

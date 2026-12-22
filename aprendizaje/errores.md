@@ -31,6 +31,8 @@
 | El sol quemaba el pelo de Nelson en la celda | Mirar un cuadro de cada plano con la luz final antes de mandar a renderizar |
 | Los subtítulos tapaban los números del almanaque | Si la imagen tiene texto, mover el subtítulo con el cuarto valor de `textos.py` |
 | Sombras incompletas en la PC (`Shadow buffer full`) | No bajar `shadow_pool_size` de 256 |
+| De noche, la luz cenital dejaba la cara negra | `armar()` suma una luz suave de cara. En tomas a mano, usar `t.luz_de_cara(rig)` |
+| Gotas de lluvia enormes pegadas al lente | Los efectos se ubican a partir de la cámara: primero la cámara, después los efectos |
 | El video final salió corrupto porque dos exportaciones escribían el mismo archivo | Antes de volver a exportar, comprobar que la anterior terminó |
 
 ## Por qué no se vieron a tiempo
