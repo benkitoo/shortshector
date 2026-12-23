@@ -30,3 +30,6 @@ CIERRE = (79.60, 81.40, "El clan Puccio", "Reconstrucción con personajes fictic
 
 # fundido entre una toma y la siguiente: el lugar del compañero queda vacío
 FUNDIDOS = {12: .7}
+
+# sin fundido desde negro: el primer cuadro ya muestra la mesa y el primer subtítulo
+ENTRADA = 0
