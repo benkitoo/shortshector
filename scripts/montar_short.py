@@ -57,6 +57,11 @@ def _linea(desde, hasta, estilo, texto, capa=1):
     return f"Dialogue: {capa},{_t(desde)},{_t(hasta)},{estilo},,0,0,0,,{texto}\n"
 
 
+def entrada(m):
+    """Segundos del fundido desde negro al empezar. Con 0, el primer cuadro ya muestra la imagen y el texto."""
+    return getattr(m, "ENTRADA", .35)
+
+
 def subtitulos(m, total):
     s = ENCABEZADO
     for desde, hasta, frase, *alto in m.SUBTITULOS:
@@ -66,7 +71,8 @@ def subtitulos(m, total):
         for p, n in zip(partes, largos):
             fin = t + (hasta - desde) * n / sum(largos)
             p = re.sub(r"\*(.+?)\*", lambda x: "{" + DORADO + "}" + x[1] + r"{\1c&HF4F4F4&}", p)
-            s += _linea(t, fin, "Sub", r"{\pos(540," + str(alto[0] if alto else 1335) + r")\blur1.2\fad(50,40)\fscx90\fscy90\t(0,110,\fscx100\fscy100)}" + p)
+            aparece = r"\fad(0,40)}" if t == 0 and not entrada(m) else r"\fad(50,40)\fscx90\fscy90\t(0,110,\fscx100\fscy100)}"
+            s += _linea(t, fin, "Sub", r"{\pos(540," + str(alto[0] if alto else 1335) + r")\blur1.2" + aparece + p)
             t = fin
     for desde, hasta, chico, grande in m.TITULOS:
         s += _linea(desde, hasta, "Grande", r"{\pos(540,305)\blur1\fad(350,350)\fsp0\t(0,3000,\fsp10)}" + grande)
@@ -115,7 +121,8 @@ def main():
         else:
             tramos.append((f"v{i}", cuadros, cola))
     filtros.append("".join(f"[{t[0]}]" for t in tramos) + f"concat=n={len(tramos)}:v=1[todo]")
-    filtros.append(f"[todo]eq=gamma=1.13:saturation=1.04,vignette=angle=PI/7,noise=alls=3:allf=t,fade=in:st=0:d=0.35,ass=filename={ass.name}:fontsdir=fuentes,"
+    abre = f"fade=in:st=0:d={entrada(m)}," if entrada(m) else ""
+    filtros.append(f"[todo]eq=gamma=1.13:saturation=1.04,vignette=angle=PI/7,noise=alls=3:allf=t,{abre}ass=filename={ass.name}:fontsdir=fuentes,"
                    f"fade=out:st={total - .35}:d=0.35[video]")
     filtros.append(f"[{len(tiempos)}:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[audio]")
     # ffmpeg corre en la carpeta de salida para no tener que escapar rutas de Windows en los filtros
